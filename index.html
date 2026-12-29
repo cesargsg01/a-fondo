@@ -237,6 +237,13 @@ input[type=date]{min-height:50px}
 @media(max-width:480px){.modos li{grid-template-columns:minmax(0,1fr)}.modos li .b{justify-self:start}}
 @media print{body{background:#fff;color:#000}header,.acciones,.volver{display:none!important}}
 .hitos .ops:empty{display:none}.cita{margin-bottom:14px}
+.ctx{font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 18px;max-width:30em}
+.rayo .ctx{min-height:2.4em;display:flex;align-items:center}
+.rayo .duo button{min-height:min(44vh,360px)}
+.misiones{display:grid;margin-top:8px;border-top:1px solid var(--linea)}
+.misiones button{padding:14px 0;border-bottom:1px solid var(--linea);line-height:1.35;font-weight:550}
+.misiones button:hover{text-decoration:underline;text-underline-offset:4px}
+fieldset .ops .b{text-align:left}
 </style></head><body data-l="2"><div class="wrap" id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script src="config.js"></script><script>/* qrcode-generator, (c) Kazuhiko Arase, licencia MIT */
 var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
@@ -1071,6 +1078,196 @@ Tarde sin pantallas: cartas, puzle o conversación.
 Preparad el postre favorito del otro.
 Recread vuestra primera conversación en persona.`.trim().split('\n');
 
+/* Contexto de cada pareja de «esto o aquello», en el mismo orden que PICK y PICK2 */
+const CONTEXT = `
+Tu mejor versión sale cuando te toca…
+Tienes que empezar así el día, durante un mes
+Alguien quiere contarte algo largo. ¿Cómo lo prefieres?
+Se te antoja algo de picar
+Noche de película
+Vas a ver música en directo
+Tienes una hora libre y quieres desconectar
+Cena especial en casa
+Te conceden un poder
+Te conceden un poder, pero con pega
+Te va a pasar una de las dos. ¿Cuál aguantas mejor?
+Una semana de vacaciones
+Tu forma de viajar
+Tienes un viaje pagado
+Vas a vivir ahí los próximos diez años
+Alguien que te gusta solo puede mandarte uno al día
+Primera cita: ¿qué plan te gana?
+Sábado libre con alguien
+La gente que tienes alrededor
+Te invitan a una fiesta
+Te ofrecen cambiar tus condiciones de trabajo
+Tu vida laboral ideal
+Puedes revivir un solo día de tu infancia o juventud
+Cuando empiezas a salir con alguien
+La casa que compartirías
+Qué te hace sentir más querido o querida
+Qué te engancha primero de una persona
+Tenéis poco tiempo para veros esta semana
+El primer beso con alguien
+Cuando hay atracción
+Ante una decisión importante
+Lo que buscas en los demás, en el fondo
+Después de una discusión, ¿qué te cuesta menos?
+Un amigo te pregunta algo y la respuesta le va a doler
+Alguien te ha fallado: ¿qué pesa más al juzgarlo?
+Si solo pudieras garantizarte una de las dos
+Puedes hacerlo una sola vez
+Si pudieras firmar cómo será tu vida
+Lo que no puede faltar en una relación larga
+En una pareja, si no puede ser igual
+Algo te ha molestado de tu pareja
+Vivís juntos: ¿qué hacéis con el dinero?
+Tu pareja te cuenta que te ha sido infiel
+Conoces a alguien: ¿qué te engancha más?
+Lo estás pasando mal
+Puedes borrar tu peor recuerdo
+Tienes que tomar una decisión y no contentará a todos
+Si el amor solo pudiera ser de una manera
+Lo que querrías haber conseguido al final de tu vida
+En la intimidad, sobre lo que te gusta
+Si te obligaran a saber una de las dos
+Puedes quitarte una de las dos para siempre
+Para empezar la mañana
+Domingo después de comer
+Te vistes para un día normal
+Te regalan un día libre a la semana
+Tienes mil cosas que hacer
+Tienes que avisar de algo importante
+El debate nacional
+Pides cena a domicilio
+Qué película pones hoy
+Una serie extranjera
+Pides algo para compartir
+Momento chocolate
+Suena una canción en el coche
+Tarde de juegos
+Las palomitas del cine
+Mañana de domingo en una ciudad nueva
+Brindas con…
+Compañía en casa
+La mitad del año que no termina nunca
+No te libras de pelear
+Te toca una mejora en el cuerpo
+Maldición para el resto de tu vida
+Te mudas a una casa peculiar
+Condena de por vida
+Máquina del tiempo, un solo viaje
+Un genio te ofrece un don
+Tienes que renunciar a una para siempre
+Un trayecto de toda la noche
+Escapada fuera de temporada
+Fin de semana en la naturaleza
+Billete gratis para mañana
+Verlo con alguien especial
+De viaje, ante un paisaje increíble
+Cumpleaños de alguien del grupo
+Plan con amigos
+La etapa que repetirías
+Los veranos de tu infancia
+Dónde rindes y vives mejor
+Te dejan elegir horario
+Quedas con alguien que te gusta
+Qué detalle te llega más
+El gesto de cariño que prefieres
+Te declaran lo que sienten por ti
+Reparto de tareas: ¿con cuál te quedas?
+A la hora de dormir
+Vuestros desayunos si vivierais juntos
+La casa de tus sueños
+Viernes por la noche, tú y yo
+Domingo entero, tú y yo
+Un año entero viviendo así
+Tienes que renunciar a una para siempre
+Celebras una buena noticia
+En una noche de confianza
+Has hecho un gran trabajo
+Te sobra dinero este año
+Si pudieras cambiar tu familia
+Te regalan un día
+Te cruzas con alguien del pasado
+Te emocionas y hay gente delante
+Tienes el fin de semana libre
+En una conversación importante
+Qué valoras más en alguien con quien quedas
+Lo que más pides a los tuyos
+En las primeras citas, la cuenta
+En una pareja, sobre el pasado
+Cómo te gustaría que te pasara
+Después de una buena cita
+Cómo prefieres que te quieran
+Habéis tenido un malentendido
+En una relación, los fines de semana
+Puedes parar tu vida para una de las dos
+Tienes un año y profesor gratis
+Nuestro primer viaje
+Solo puedes desvelar una de las dos
+Lo que más te acelera de cerca
+Suena música y estáis a solas
+Cómo te gustaría vivir las emociones
+Lo que te vendría mejor ahora mismo
+En mitad de una discusión
+Diste tu palabra y ya no lo ves igual
+Lo que te hace sentir importante
+Lo que necesitas de una relación
+Si no se puede tener todo en pareja
+Cuando algo va mal con alguien a quien quieres
+Puedes tocar tu memoria una vez
+Estás empezando algo que te importa
+Te ofrecen dos trabajos
+Antes de intimar con alguien nuevo
+Qué te cuesta menos que vean de ti
+Una relación en un momento delicado
+Alguien te hizo daño hace tiempo
+Comida familiar y sale un tema espinoso
+Te conceden una de las dos`.trim().split('\n');
+
+/* Ideas para los premios: se pueden editar antes de guardarlas */
+const PRIZES = {
+n: `Desayuno en la cama
+Masaje de veinte minutos
+Una tarde entera sin móviles
+Cena casera de tres platos
+Noche de cine: quien gana elige película y palomitas
+Una lista de canciones hecha a medida
+Un vale por un «sí» a un plan razonable
+Una carta escrita a mano
+Paseo nocturno con chocolate caliente
+Un día sin fregar ni recoger
+Merienda en una cafetería nueva
+Clase particular de algo que se me da bien
+Una mañana de recados juntos, pago yo el café
+Elegir la música del coche durante un viaje entero
+Sesión de fotos el uno al otro
+Un postre favorito hecho en casa
+Un libro elegido y dedicado
+Tarde de juegos de mesa con apuesta
+Un vale para cancelar una discusión tonta
+Baile lento en el salón
+Una llamada de buenas noches cada día de la semana
+Picnic sorpresa`.split('\n'),
+g: `Escapada de una noche
+Cena en ese sitio pendiente
+Un día sorpresa planeado de principio a fin
+Concierto, teatro o partido a elegir
+Spa o aguas termales
+Un curso juntos: cocina, cerámica o baile
+Excursión a un lugar que ninguno conozca
+Un regalo hecho a mano
+Noche de hotel en nuestra propia ciudad
+Un día entero cumpliendo la lista de deseos del otro
+Ruta en coche sin destino fijado
+Álbum con nuestras mejores fotos
+Ver amanecer en la playa o en la montaña
+Una cena preparada con cocinero o cocinera de lujo: yo
+Fin de semana desconectados del mundo
+Cumplir un plan que lleva meses en la lista`.split('\n')
+};
+
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -1083,13 +1280,14 @@ const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const BASE = [], ids = new Set();
 const add = (m, l, t, q, x = {}) => { const k = hash(m + t + q + (x.b || '')).toString(36); if (!ids.has(k)) { ids.add(k); BASE.push({k, m, l: +l, t, q, ...x}); } };
 for (const [src, x] of [[OPEN, {}], [OPEN2, {}], [OPEN3, {x: true}]]) for (const t in src) for (const [l, q, h] of rows(src[t])) add('abierta', l, t, q, {...(h ? {h} : {}), ...x});
-for (const src of [PICK, PICK2]) for (const [l, t, a, b] of rows(src)) add('elige', l, t, `¿${a} o ${b[0].toLowerCase() + b.slice(1)}?`, {a, b});
+[PICK, PICK2].flatMap(rows).forEach(([l, t, a, b], i) => add('elige', l, t, `¿${a} o ${b[0].toLowerCase() + b.slice(1)}?`, {a, b, c: CONTEXT[i]}));
+const CTX = Object.fromEntries(BASE.filter(q => q.c).map(q => [q.k, q.c]));
 for (const [m, list] of [['escala', [SCALE, SCALE2]], ['adivina', [GUESS, GUESS2]], ['frase', [FILL, FILL2]], ['reto', [DARE, DARE2]]]) for (const src of list) for (const [l, t, q] of rows(src)) add(m, l, t, q);
 for (const [l, t, q] of rows(TRUTHS)) add('verdades', l, t, `Dos verdades y una mentira sobre ${q}`);
 
 const TIPO = {
   mixta: {n: 'Ronda mixta', d: 'Cinco preguntas de temas distintos, cada vez más hondas. Se descubren todas juntas.'},
-  relampago: {n: 'Relámpago', d: 'Diez «esto o aquello» con seis segundos para cada uno.'},
+  relampago: {n: 'Relámpago', d: 'Diez «esto o aquello» con diez segundos para cada uno.'},
   duelo: {n: 'Duelo', d: 'Contestas por ti y apuestas qué dirá la otra persona. Gana quien mejor conoce al otro.'},
   cartas: {n: 'Tres cartas', d: 'Tres preguntas tapadas. Levantas una y es la que envías.'}
 };
@@ -1171,7 +1369,7 @@ let triedDay = '';
 function daily() {
   if (!S || !S.unida || triedDay === S.hoy || S.preguntas.some(p => p.dia === S.hoy)) return;
   triedDay = S.hoy;
-  const p = fresh(q => q.m === 'abierta' && q.t !== 'deseo' && q.l <= 3);
+  const p = fresh(q => q.m === 'abierta' && q.t !== 'deseo' && q.l <= 4);
   if (!p.length) return;
   rpc('af_preguntar', auth({p_q: p[hash(me.sala + S.hoy) % p.length], p_diaria: true})).then(d => { if (!busy && !lr) { setState(d); render(); } }).catch(() => { triedDay = ''; });
 }
@@ -1213,7 +1411,7 @@ function take(m, n) {
 function buildRound(tipo) {
   if (tipo === 'relampago') return take('elige', 10);
   if (tipo === 'duelo') { const e = take('elige', 4), s = take('escala', 2); return [e[0], e[1], s[0], e[2], e[3], s[1]].filter(Boolean); }
-  const L = [[1,1,1,1,1], [1,1,2,2,2], [1,2,2,3,3], [1,2,3,3,4], [1,2,3,4,5]][S.tope - 1], M = shuffle(['abierta', 'abierta', 'abierta', 'frase', Math.random() < .5 ? 'elige' : 'escala']), out = [], T = new Set();
+  const L = [[1,1,1,1,1], [1,1,2,2,2], [1,2,2,3,3], [1,2,3,4,4], [1,3,4,4,5]][S.tope - 1], M = shuffle(['abierta', 'abierta', 'abierta', 'frase', Math.random() < .5 ? 'elige' : 'escala']), out = [], T = new Set();
   L.forEach((l, i) => {
     const A = fresh(q => ['abierta', 'frase', 'elige', 'escala'].includes(q.m) && !out.some(o => o.k === q.k));
     for (const f of [q => q.l === l && q.m === M[i] && !T.has(q.t), q => q.l === l && !T.has(q.t), q => !T.has(q.t), () => true]) { const c = A.filter(f); if (c.length) { const q = rnd(c); out.push(q); T.add(q.t); break; } }
@@ -1248,6 +1446,11 @@ function nextMode() {
   for (let i = 0; i < seq.length; i++) if (modeOpen(seq[(n + i) % seq.length])) return seq[(n + i) % seq.length];
   return null;
 }
+/* Las mismas tres para los dos; no repite las que ya habéis aceptado */
+function weekMissions() {
+  const done = new Set(S.planes.filter(p => p.origen?.startsWith('mision:')).map(p => p.titulo)), L = MISSIONS.filter(m => !done.has(m)), A = L.length >= 3 ? L : MISSIONS;
+  return [...A].sort((a, b) => hash(monday() + me.sala + a) - hash(monday() + me.sala + b)).slice(0, 3);
+}
 const monday = () => { const d = new Date(S.hoy + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
 const duelPts = (q, g, a) => q.m === 'elige' ? (g.g === a.p ? 1 : 0) : g.g === a.s ? 2 : Math.abs(g.g - a.s) === 1 ? 1 : 0;
 function duelScore(qs) { let a = 0, b = 0, max = 0; for (const p of qs) { a += duelPts(p.q, p.mia, p.suya); b += duelPts(p.q, p.suya, p.mia); max += p.q.m === 'elige' ? 1 : 2; } return [a, b, max]; }
@@ -1259,7 +1462,7 @@ function toast(m) { const e = $('#toast'), d = $('#dlg'); (d.open ? d : document
 const opt = (v, n, s) => `<option value="${v}"${v === s ? ' selected' : ''}>${esc(n)}</option>`;
 const th = q => THEMES[q.t] || '', md = q => MODES[q.m].n;
 const fdate = (d, o = {day: 'numeric', month: 'short'}) => new Date(d.length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('es-ES', o);
-const title = q => q.m === 'elige' ? `<h1 class="pregunta ab"><span>${esc(q.a)}</span><small>o</small><span>${esc(q.b)}</span></h1>` : `<h1 class="pregunta ${q.q.length > 85 ? 'larga' : ''}">${esc(q.q)}</h1>`;
+const title = q => q.m === 'elige' ? `${CTX[q.k] ? `<p class="ctx">${esc(CTX[q.k])}</p>` : ''}<h1 class="pregunta ab"><span>${esc(q.a)}</span><small>o</small><span>${esc(q.b)}</span></h1>` : `<h1 class="pregunta ${q.q.length > 85 ? 'larga' : ''}">${esc(q.q)}</h1>`;
 const btns = (id, f, ops, val) => `<div class="${ops.length > 5 ? 'nums' : 'ops'}">${ops.map(([v, n]) => `<button class="b" data-a="draft" data-id="${id}" data-k="${f}" data-v="${v}" aria-pressed="${String(val) === String(v)}">${esc(n)}</button>`).join('')}</div>`;
 const ten = [...Array(10)].map((_, n) => [n + 1, n + 1]);
 const site = () => location.origin + location.pathname;
@@ -1327,14 +1530,14 @@ function roundResult(r) {
   const qs = deRonda(r.id).filter(p => p.estado === 'cerrada');
   if (r.tipo === 'relampago') {
     const n = qs.filter(same).length;
-    return [3, `<p class="tema">Relámpago del ${fdate(r.cerrada, {day: 'numeric', month: 'long'})}</p><h1>Coincidís en ${n} de ${qs.length}</h1><ul class="tabla">${qs.map(p => `<li class="${same(p) ? 'si' : ''}"><span>${esc(p.q.a)} o ${esc(p.q.b[0].toLowerCase() + p.q.b.slice(1))}</span><span>${same(p) ? `Los dos: <b>${esc(val(p, p.mia))}</b>` : `${esc(S.mi)}: <b>${esc(val(p, p.mia))}</b><br>${esc(other())}: <b>${esc(val(p, p.suya))}</b>`}</span></li>`).join('')}</ul>`];
+    return [3, `<p class="tema">Relámpago del ${fdate(r.cerrada, {day: 'numeric', month: 'long'})}</p><h1>Coincidís en ${n} de ${qs.length}</h1><ul class="tabla">${qs.map(p => `<li class="${same(p) ? 'si' : ''}"><span>${CTX[p.q.k] ? `<b>${esc(CTX[p.q.k])}</b><br>` : ''}${esc(p.q.a)} o ${esc(p.q.b[0].toLowerCase() + p.q.b.slice(1))}</span><span>${same(p) ? `Los dos: <b>${esc(val(p, p.mia))}</b>` : `${esc(S.mi)}: <b>${esc(val(p, p.mia))}</b><br>${esc(other())}: <b>${esc(val(p, p.suya))}</b>`}</span></li>`).join('')}</ul>`];
   }
   const [a, b, max] = duelScore(qs), ok = (p, g, x) => { const n = duelPts(p.q, g, x); return n ? `<b>+${n}</b>` : '0'; }, bv = (p, x) => p.q.m === 'elige' ? (x.g === 'a' ? p.q.a : p.q.b) : x.g;
-  return [4, `<p class="tema">Duelo del ${fdate(r.cerrada, {day: 'numeric', month: 'long'})}</p><h1>${a === b ? `Empate a ${a}` : a > b ? `Ganas tú, ${a} a ${b}` : `Gana ${esc(other())}, ${b} a ${a}`}</h1><p class="hilo">Sobre ${max} puntos posibles. Acertar una nota exacta vale 2; quedarse a uno, 1.</p><ul class="tabla">${qs.map(p => `<li><span>${esc(p.q.q)}</span><span>${esc(S.mi)}: <b>${esc(val(p, p.mia))}</b>. ${esc(other())} apostó ${esc(bv(p, p.suya))}: ${ok(p, p.suya, p.mia)}<br>${esc(other())}: <b>${esc(val(p, p.suya))}</b>. Tú apostaste ${esc(bv(p, p.mia))}: ${ok(p, p.mia, p.suya)}</span></li>`).join('')}</ul>`];
+  return [4, `<p class="tema">Duelo del ${fdate(r.cerrada, {day: 'numeric', month: 'long'})}</p><h1>${a === b ? `Empate a ${a}` : a > b ? `Ganas tú, ${a} a ${b}` : `Gana ${esc(other())}, ${b} a ${a}`}</h1><p class="hilo">Sobre ${max} puntos posibles. Acertar una nota exacta vale 2; quedarse a uno, 1.</p><ul class="tabla">${qs.map(p => `<li><span>${CTX[p.q.k] ? `<b>${esc(CTX[p.q.k])}</b><br>` : ''}${esc(p.q.q)}</span><span>${esc(S.mi)}: <b>${esc(val(p, p.mia))}</b>. ${esc(other())} apostó ${esc(bv(p, p.suya))}: ${ok(p, p.suya, p.mia)}<br>${esc(other())}: <b>${esc(val(p, p.suya))}</b>. Tú apostaste ${esc(bv(p, p.mia))}: ${ok(p, p.mia, p.suya)}</span></li>`).join('')}</ul>`];
 }
 
 /* ---------- vista: jugar ---------- */
-const sonda = (lv, cap, sel) => `<div class="sonda" role="group" aria-label="Intensidad">${[1,2,3,4,5].map(l => `<button data-a="level" data-v="${l}" class="${l === lv ? 'aqui' : ''}" aria-pressed="${sel === l}" ${l > cap || sel == null ? 'disabled' : ''} title="${l > cap ? 'Por encima del nivel acordado' : LEVELS[l].d}"><i></i><span>${LEVELS[l].n}</span></button>`).join('')}${sel == null ? '' : `<button class="todas" data-a="level" data-v="0" aria-pressed="${!sel}"><span>Mezclar niveles</span></button>`}</div>`;
+const sonda = (lv, cap, sel) => `<div class="sonda" role="group" aria-label="Intensidad"${cap < 5 ? ' title="Los niveles apagados se abren cuando los dos los elegís en Perfil"' : ''}>${[1,2,3,4,5].map(l => `<button data-a="level" data-v="${l}" class="${l === lv ? 'aqui' : ''}" aria-pressed="${sel === l}" ${l > cap || sel == null ? 'disabled' : ''} title="${l > cap ? 'Por encima del nivel acordado' : LEVELS[l].d}"><i></i><span>${LEVELS[l].n}</span></button>`).join('')}${sel == null ? '' : `<button class="todas" data-a="level" data-v="0" aria-pressed="${!sel}"><span>Mezclar niveles</span></button>`}</div>`;
 const home = '<p class="volver"><button class="t" data-a="home">Volver al inicio</button></p>';
 const frame = (lv, html) => [lv, `${home}<div class="ask">${sonda(lv, S.tope, null)}<div>${html}</div></div>`];
 const goal = h => ({10: 'abrir el Duelo', 25: 'el primer premio', 50: 'las preguntas exclusivas', 75: 'la Cápsula'})[h.n] || (h.g ? 'un premio grande' : 'el próximo premio');
@@ -1348,13 +1551,14 @@ function vHub() {
     : `<h1>Ahora le toca a ${su}</h1><p class="hilo">Has contestado todo. Esta pantalla se actualiza sola.</p><div class="acciones"><button class="b p grande" data-a="nudge">Avisar por WhatsApp</button></div>`;
   const row = k => { const o = modeOpen(k), lockd = k === 'duelo' && S.cuenta < 10; return `<li><div><h2>${TIPO[k].n}</h2><p>${TIPO[k].d}</p></div>${o ? `<button class="b" data-a="mode" data-v="${k}">Empezar</button>` : `<span>${lockd ? 'Se abre a las 10 preguntas' : k === 'cartas' ? (S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`) : 'En curso'}</span>`}</li>`; };
   const h = nextHito(), prev = h ? (HITOS[HITOS.indexOf(h) - 1]?.n || 0) : 0, prize = HITOS.find(x => x.p && S.cuenta >= x.n && !S.premios.some(w => w.hito === x.n));
-  const mo = 'mision:' + monday(), mp = S.planes.find(x => x.origen === mo), mt = MISSIONS[(hash(me.sala + mo) + ui.mshift) % MISSIONS.length];
+  const mo = 'mision:' + monday(), mp = S.planes.find(x => x.origen === mo), mt = weekMissions();
   const np = S.planes.filter(x => !x.hecho && x.fecha && x.fecha >= S.hoy).sort((a, b) => a.fecha < b.fecha ? -1 : 1)[0], caps = S.capsulas.filter(c => c.texto && !seen['c' + c.id]);
   return [2, `<div class="hub"><div>${main}${wait.length && (n || m) ? `<p class="espera">Esperando a ${su}: ${esc(wait.join(', '))}. <button class="t" data-a="nudge">Avisar</button></p>` : ''}
     <section class="modos"><h2 class="sr">Elegir modo</h2><ul>${['mixta', 'relampago', 'duelo', 'cartas'].map(row).join('')}<li><div><h2>Elegir a mano</h2><p>Buscas tú la pregunta por nivel, tema o ruta, o escribes una propia.</p></div>${modeOpen('cartas') ? '<button class="b" data-a="mode" data-v="choose">Buscar</button>' : `<span>${S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`}</span>`}</li></ul></section></div>
     <aside>${caps.length ? `<section><h2>Se ha abierto una cápsula</h2><button class="b" data-a="tab" data-v="hitos">Leerla</button></section>` : ''}
     <section><h2>${h ? `${pl(h.n - S.cuenta, 'pregunta', 'preguntas')} para ${goal(h)}` : 'Todos los hitos cumplidos'}</h2>${h ? `<div class="avance" role="img" aria-label="${S.cuenta} de ${h.n}"><u style="width:${(S.cuenta - prev) / (h.n - prev) * 100}%"></u></div>` : ''}<p>Lleváis ${S.cuenta}.${prize ? ' Tenéis un premio por abrir.' : ''}</p>${prize ? '<button class="b" data-a="tab" data-v="hitos">Abrir premio</button>' : ''}</section>
-    <section><h2>Misión de la semana</h2><p>${esc(mp ? mp.titulo : mt)}</p>${mp ? `<p><strong>${mp.hecho ? 'Cumplida.' : 'Está en vuestros planes.'}</strong></p>` : `<div class="ops"><button class="b" data-a="mission" data-v="${esc(mt)}">Aceptar para los dos</button><button class="t" data-a="othermission">Ver otra</button></div>`}</section>
+    <section><h2>Misión de la semana</h2>${mp ? `<p>${esc(mp.titulo)}</p><p><strong>${mp.hecho ? 'Cumplida.' : 'Está en vuestros planes.'}</strong></p>` : `<p>Elige una para los dos:</p><div class="misiones">${mt.map(x => `<button data-a="mission" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}</section>
+    ${S.tope < 5 ? `<section><h2>Jugáis hasta ${LEVELS[S.tope].n}</h2><p>${S.milvl > S.tope ? `Tú has elegido ${LEVELS[S.milvl].n}, pero se aplica el nivel más bajo de los dos.` : `Tienes puesto ${LEVELS[S.milvl].n}. Para bajar más, tenéis que subirlo los dos.`}</p>${S.milvl > S.tope ? '<button class="b" data-a="deeper">Hablarlo por WhatsApp</button>' : '<button class="b" data-a="tab" data-v="perfil">Cambiar mi nivel</button>'}</section>` : ''}
     <section><h2>Próximo plan</h2>${np ? `<p>${esc(np.titulo)}<br><strong>${np.fecha === S.hoy ? 'Hoy' : fdate(np.fecha, {weekday: 'long', day: 'numeric', month: 'long'})}</strong></p>` : '<p>No hay ninguno con fecha.</p>'}<button class="t" style="padding:0" data-a="tab" data-v="planes">Ver planes</button></section></aside></div>`];
 }
 function vChoose() {
@@ -1385,10 +1589,10 @@ function vRound(r) {
     return frame(p.q.l, `<p class="tema"><strong>Ronda mixta, ${qs.length - left.length + 1} de ${qs.length}.</strong> ${th(p.q)}. ${md(p.q)}</p>${title(p.q)}${answerForm(p, left.length > 1 ? `<button class="b" data-a="rot" data-v="${p.id}">Dejar para el final</button>` : '')}<p class="pie">${leave}</p>`);
   }
   if (r.tipo === 'relampago') {
-    if (!lr || lr.id !== r.id) return [3, `${home}<div class="cab"><h1>Relámpago</h1><p>Diez parejas de opciones y seis segundos para cada una. Elige lo primero que te salga: si se acaba el tiempo, cuenta como sin respuesta.</p></div><div class="acciones"><button class="b p grande" data-a="lrgo" data-v="${r.id}">Empezar</button>${leave}</div>`];
+    if (!lr || lr.id !== r.id) return [3, `${home}<div class="cab"><h1>Relámpago</h1><p>Diez parejas de opciones y diez segundos para cada una. Arriba verás la situación. Elige lo primero que te salga: si se acaba el tiempo, cuenta como sin respuesta.</p></div><div class="acciones"><button class="b p grande" data-a="lrgo" data-v="${r.id}">Empezar</button>${leave}</div>`];
     if (lr.i >= lr.qs.length) return [3, `<div class="cab"><h1>Relámpago terminado</h1><p>Falta enviar tus respuestas.</p></div><div class="acciones"><button class="b p grande" data-a="lrsend">Enviar respuestas</button></div>`];
     const q = lr.qs[lr.i].q;
-    return [q.l === 5 ? 5 : 3, `<div class="rayo"><p class="tema"><strong>${lr.i + 1} de ${lr.qs.length}</strong> <span id="seg" aria-hidden="true">6</span></p><div class="crono" aria-hidden="true"><u id="bar"></u></div><div class="duo"><button data-a="lrpick" data-v="a">${esc(q.a)}</button><button data-a="lrpick" data-v="b">${esc(q.b)}</button></div></div>`];
+    return [q.l === 5 ? 5 : 3, `<div class="rayo"><p class="tema"><strong>${lr.i + 1} de ${lr.qs.length}</strong> <span id="seg" aria-hidden="true">10</span></p><div class="crono" aria-hidden="true"><u id="bar"></u></div><h1 class="ctx">${esc(CTX[q.k] || th(q))}</h1><div class="duo"><button data-a="lrpick" data-v="a">${esc(q.a)}</button><button data-a="lrpick" data-v="b">${esc(q.b)}</button></div></div>`];
   }
   ui.di = Math.min(ui.di, qs.length - 1);
   const p = qs[ui.di], q = p.q, d = draft['d' + p.id] || {}, ops = q.m === 'elige' ? [['a', q.a], ['b', q.b]] : ten, full = x => { const y = draft['d' + x.id] || {}; return y.v != null && y.g != null; };
@@ -1464,11 +1668,13 @@ function vHitos() {
   <ol class="hitos">${HITOS.map(li).join('')}</ol>
   <section class="sec"><h2>Premios guardados</h2><p>Escribe cosas que harías por los dos o con los dos. ${esc(other())} no las ve hasta que toquen. ${esc(other())} ha guardado ${pl(sn, 'normal', 'normales')} y ${pl(sg, 'grande', 'grandes')}.</p>
   <form class="form" data-form="prize"><label class="campo">Premio<input name="t" maxlength="200" required autocomplete="off" placeholder="Desayuno en la cama, una tarde sin móvil…"></label><label class="check"><input type="checkbox" name="g"><span>Es un premio grande, para los hitos de 100, 200, 300…</span></label><div><button class="b">Guardar en secreto</button></div></form>
+  <fieldset class="sep"><legend>Ideas de premios</legend><p style="margin-bottom:12px">Toca una para llevarla al recuadro. Puedes cambiarla antes de guardarla.</p><div class="ops">${ideas('n', 5).map(x => `<button class="b" data-a="idea" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><p style="margin:18px 0 10px"><strong>Para premios grandes</strong></p><div class="ops">${ideas('g', 4).map(x => `<button class="b" data-a="idea" data-k="g" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><p style="margin-top:12px"><button class="t" style="padding:0" data-a="moreideas">Ver otras ideas</button></p></fieldset>
   ${mine.length ? `<ul class="prop">${mine.map(w => `<li><span>${esc(w.texto)}${w.grande ? ' <strong>(grande)</strong>' : ''}</span><button class="t" data-a="delprize" data-v="${w.id}">Quitar</button></li>`).join('')}</ul>` : ''}
   ${won.length ? `<h2 style="margin-top:32px">Premios ganados</h2><ul class="prop">${won.map(w => `<li><span>${esc(w.texto)}<br>Idea de ${esc(w.mio ? S.mi : other())}${w.cobrado ? '. Disfrutado.' : '.'}</span><span class="ops">${S.planes.some(p => p.origen === 'premio:' + w.id) ? '' : `<button class="b" data-a="prizeplan" data-v="${w.id}">Pasar a planes</button>`}<button class="t" data-a="cash" data-v="${w.id}">${w.cobrado ? 'Aún no' : 'Disfrutado'}</button></span></li>`).join('')}</ul>` : ''}</section>
   ${S.capsulas.length || S.cuenta >= 75 ? `<section class="sec"><h2>Cápsulas</h2><p>Nadie puede leerlas en la aplicación antes de su fecha, tampoco quien las escribió.</p>${S.capsulas.length ? `<ul class="prop">${S.capsulas.map(c => `<li><span><strong>De ${esc(c.mia ? S.mi : other())}.</strong> ${c.texto ? `<span class="dicho">${esc(c.texto)}</span>` : `Se abre el ${fdate(c.abre, {day: 'numeric', month: 'long', year: 'numeric'})}.`}</span>${c.mia ? `<button class="t" data-a="delcap" data-v="${c.id}">Eliminar</button>` : ''}</li>`).join('')}</ul>` : ''}</section>` : ''}
   <section class="sec ancho"><h2>Hasta dónde habéis llegado</h2>${mapa()}</section>`];
 }
+function ideas(k, n) { const had = new Set(S.premios.filter(w => w.mio).map(w => w.texto)), L = PRIZES[k].filter(x => !had.has(x)); return Array.from({length: Math.min(n, L.length)}, (_, i) => L[(ui.mshift * n + i) % L.length]); }
 function mapa() {
   const D = S.preguntas.filter(p => p.estado === 'cerrada'), f = m => D.filter(p => p.q.m === m), n = x => x.toLocaleString('es-ES', {maximumFractionDigits: 1});
   const el = f('elige').filter(p => p.mia.p !== 'x' && p.suya.p !== 'x'), eq = el.filter(same).length, sc = f('escala'), avg = sc.reduce((a, p) => a + Math.abs(p.mia.s - p.suya.s), 0) / (sc.length || 1);
@@ -1549,8 +1755,8 @@ function lrStart(id) { lr = {id, i: 0, ans: {}, qs: deRonda(id).filter(forMe)}; 
 function lrShow() {
   clearInterval(tick); render(true);
   if (lr.i >= lr.qs.length) return lrSend();
-  const end = performance.now() + 6000;
-  tick = setInterval(() => { const l = end - performance.now(); if (!lr) return clearInterval(tick); const b = $('#bar'), s = $('#seg'); if (b) b.style.width = Math.max(0, l / 60) + '%'; if (s) s.textContent = Math.max(0, Math.ceil(l / 1000)); if (l <= 0) lrPick('x'); }, 100);
+  const end = performance.now() + 10000;
+  tick = setInterval(() => { const l = end - performance.now(); if (!lr) return clearInterval(tick); const b = $('#bar'), s = $('#seg'); if (b) b.style.width = Math.max(0, l / 100) + '%'; if (s) s.textContent = Math.max(0, Math.ceil(l / 1000)); if (l <= 0) lrPick('x'); }, 100);
 }
 function lrPick(v) { if (!lr || lr.i >= lr.qs.length) return; lr.ans[lr.qs[lr.i].id] = {p: v}; lr.i++; lrShow(); }
 async function lrSend() { const id = lr.id, ok = await act('af_ronda_responder', {p_ronda: id, p_rs: lr.ans}, () => { lr = null; afterRound(id); }); if (!ok && lr) render(); }
@@ -1596,11 +1802,12 @@ const A = {
   hit: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'acierto', p_valor: v}),
   react: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'reaccion', p_valor: askById(b.dataset.id).mireac === v ? '' : v}),
   usehilo: (v, b) => { const id = b.dataset.id; draft['n' + id] = askById(id).q.h; render(); $(`[data-note="${id}"]`).focus(); },
+  deeper: () => waTo(`¿Te apetece que en A fondo salgan preguntas más profundas? Cada uno elige su nivel en Perfil y se aplica el más bajo. Si prefieres dejarlo como está, seguimos igual: ${site()}`),
   nudge: () => waTo(`Te toca en A fondo: ${site()}`),
   wainv: () => waTo(`Te invito a una partida de preguntas para conocernos mejor. Nadie ve la respuesta del otro hasta que contestamos los dos, y siempre se puede pasar. Entra aquí: ${inviteLink()}`),
   copyinv: async () => { if (await copy(inviteLink())) toast('Enlace copiado.'); else { $('#lnk').select(); toast('Este navegador no deja copiar solo. Cópialo del recuadro.'); } },
   newinv: async () => { try { invite = (await rpc('af_invitar', auth())).invitacion; store(KEY + '-inv', invite); render(); } catch (e) { toast(e.message); refresh(true); } },
-  mission: v => act('af_plan', {p_accion: 'crear', p_id: null, p_d: {titulo: v, cat: 'nuevo', origen: 'mision:' + monday()}}, () => toast('Misión añadida a vuestros planes.')), othermission: () => { ui.mshift++; render(); },
+  mission: v => ask('¿Elegir esta misión?', `${v} Será la de los dos esta semana y pasará a vuestros planes.`, 'Elegirla', () => act('af_plan', {p_accion: 'crear', p_id: null, p_d: {titulo: v, cat: 'nuevo', origen: 'mision:' + monday()}}, () => toast('Misión añadida a vuestros planes.'))),
   plan: (v, b) => { const k = b.dataset.k; act('af_plan', {p_accion: k, p_id: +v, p_d: {}}, () => { if (k === 'hecho') A.memo(v); }); },
   editplan: v => planDlg(S.planes.find(p => p.id === +v)),
   memo: v => { const p = S.planes.find(x => x.id === +v); dialog(`<h2>${esc(p.titulo)}</h2><form class="form" data-form="memo" data-id="${p.id}" style="margin-top:14px"><label class="campo">¿Qué te llevas de este plan?<textarea name="nota" maxlength="1000">${esc(p.mirec)}</textarea></label><div class="acciones" style="margin:0"><button class="b p">Guardar recuerdo</button><button type="button" class="t" data-i="x">Ahora no</button></div></form>`); },
@@ -1608,6 +1815,8 @@ const A = {
   prize: v => act('af_hito', {p_hito: +v}, () => { const w = S.premios.find(x => x.hito === +v); w && dialog(`<p>Premio de las ${v} preguntas</p><h1 style="margin:14px 0 8px">${esc(w.texto)}</h1><p>Idea de ${esc(w.mio ? S.mi : other())}. Es para los dos.</p><div class="acciones"><button class="b p" data-i="plan">Pasar a planes</button><button class="t" data-i="x">Cerrar</button></div>`, {plan: () => { closeDlg(); A.prizeplan(w.id); }}); }),
   prizeplan: v => { const w = S.premios.find(x => x.id === +v); act('af_plan', {p_accion: 'crear', p_id: null, p_d: {titulo: w.texto.slice(0, 160), cat: 'otro', origen: 'premio:' + w.id}}, () => toast('Añadido a vuestros planes.')); },
   delprize: v => act('af_premio', {p_accion: 'borrar', p_id: +v, p_texto: null, p_grande: null}), cash: v => act('af_premio', {p_accion: 'cobrar', p_id: +v, p_texto: null, p_grande: null}),
+  moreideas: () => { ui.mshift++; render(); },
+  idea: (v, b) => { const f = $('form[data-form=prize]'); f.elements.t.value = v; f.elements.g.checked = b.dataset.k === 'g'; f.scrollIntoView({block: 'center'}); f.elements.t.focus({preventScroll: true}); },
   capsule: () => { const t = new Date(S.hoy + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + 1); dialog(`<h2>Escribir una cápsula</h2><form class="form" data-form="capsule" style="margin-top:14px"><label class="campo">Carta<textarea name="t" maxlength="8000" required style="min-height:180px"></textarea></label><label class="campo">Se abre el<input type="date" name="f" required min="${t.toISOString().slice(0, 10)}"></label><p>Al sellarla no podrás releerla ni cambiarla hasta ese día.</p><div class="acciones" style="margin:0"><button class="b p">Sellar</button><button type="button" class="t" data-i="x">Cancelar</button></div></form>`); },
   delcap: v => ask('¿Eliminar esta cápsula?', 'La carta se borra y no se podrá leer.', 'Eliminar', () => act('af_capsula', {p_accion: 'borrar', p_id: +v, p_texto: null, p_abre: null})),
   story: () => { ui.open = {h: 1}; render(true); }, print: () => window.print(), export: () => { download('a-fondo-nuestra-copia.html', exportHtml(), 'text/html'); toast('Copia descargada.'); },
