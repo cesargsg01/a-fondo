@@ -244,6 +244,19 @@ input[type=date]{min-height:50px}
 .misiones button{padding:14px 0;border-bottom:1px solid var(--linea);line-height:1.35;font-weight:550}
 .misiones button:hover{text-decoration:underline;text-underline-offset:4px}
 fieldset .ops .b{text-align:left}
+
+.rasca{position:relative;border-radius:8px;overflow:hidden;min-height:150px;max-height:260px;border:2px solid var(--noche);padding:16px;user-select:none;-webkit-user-select:none}
+.rasca canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.rtxt{margin-top:8px}
+.hilos{margin-top:32px;max-width:680px;border-top:2px solid var(--linea);padding-top:20px;display:grid;gap:14px}
+.hilos form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.hilos form .b{min-height:50px}
+.hilos .ops .b{text-align:left}.hebra{border-left:3px solid var(--boya);padding-left:14px;display:grid;gap:6px;justify-items:start}
+.deque{border-left:3px solid var(--linea);padding-left:14px;margin-bottom:22px;max-width:680px}
+.mem{max-width:760px}.mem blockquote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--boya);font-size:1.2rem}
+.frases .bien,.frases .bien:disabled{background:var(--boya);color:var(--noche);border-color:var(--noche);opacity:1}.frases .mal,.frases .mal:disabled{text-decoration:line-through;opacity:.75}
+.dias{display:flex;gap:8px;margin:4px 0 10px}.dias i{width:26px;height:26px;border-radius:50%;border:2px solid var(--linea);background:var(--velo)}.dias .si{background:var(--boya);border-color:var(--noche)}
+@media(prefers-reduced-motion:no-preference){.abre>div:last-child{animation:emerge .7s cubic-bezier(.2,.8,.2,1)}@keyframes emerge{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+@media(max-width:480px){.hilos form{grid-template-columns:minmax(0,1fr)}.hilos form .b{justify-self:start}}
 </style></head><body data-l="2"><div class="wrap" id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script src="config.js"></script><script>/* qrcode-generator, (c) Kazuhiko Arase, licencia MIT */
 var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f>"u"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f>"u"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f>"u"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a>"u"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
@@ -1299,6 +1312,9 @@ const HITOS = [
   {n: 400, t: 'Premio grande', d: 'Muy pocas parejas de conversación llegan aquí.', p: 1, g: 1}, {n: 500, t: 'Premio grande', d: 'El fondo del todo.', p: 1, g: 1}];
 const CATS = {comer: 'Comer y beber', escapada: 'Escapadas', cultura: 'Cultura', aire: 'Al aire libre', casa: 'En casa', nuevo: 'Algo nuevo', otro: 'Otros'};
 
+MODES.hilo = {n: 'Tirar del hilo', d: 'Una repregunta sobre algo que ya has contestado.'};
+TIPO.memoria = {n: '¿Te acuerdas?', d: 'Seis preguntas sobre lo que ya os habéis contado. Una partida al día.'};
+
 /* ---------- acceso y red ---------- */
 const CFG = window.AFONDO || {}, KEY = 'a-fondo-sala';
 const url = String(CFG.url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, ''), key = String(CFG.key || '').trim();
@@ -1306,7 +1322,7 @@ const configured = /^https?:\/\//.test(url) && key && !key.startsWith('PEGA_');
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 let me = load(KEY), inv = null, re = null, S = null, net = '', busy = false, polling = false;
-let view = 'play', focus = null, start = 'login', later = false, lr = null, installEvt = null;
+let view = 'play', focus = null, start = 'login', later = false, lr = null, mem = null, rev = null, sub = null, installEvt = null;
 let ui = {level: 1, mode: '', themes: [], route: '', q: null, cards: null, flip: null, rot: [], ri: 0, di: 0, open: null, mshift: 0, log: '', done: false};
 let seen = load(KEY + '-visto'), invite = load(KEY + '-inv'), draft = load(KEY + '-borr') || {};
 
@@ -1339,11 +1355,11 @@ function setState(d) {
   if (!seen) { seen = {}; for (const p of S.preguntas) if (p.estado === 'cerrada') seen[p.id] = news(p); for (const r of S.rondas) if (r.estado === 'cerrada') seen['r' + r.id] = 1; store(KEY + '-visto', seen); }
 }
 function enter(d) {
-  me = {sala: d.sala, token: d.token}; inv = re = null; focus = null; view = 'play'; later = false;
+  me = {sala: d.sala, token: d.token}; inv = re = null; mem = rev = null; focus = null; view = 'play'; later = false;
   if (!store(KEY, me)) toast('Este navegador no guarda datos: tendrás que entrar cada vez.');
-  clearHash(); setState(d.estado); render(true); refresh();
+  clearHash(); setState(d.estado); render(true); refresh(); syncPush();
 }
-function forget() { me = S = null; seen = null; invite = null; draft = {}; lr = null; focus = null; view = 'play'; start = 'login'; ['', '-visto', '-inv', '-borr'].forEach(k => store(KEY + k, null)); }
+function forget() { me = S = null; seen = null; invite = null; draft = {}; lr = mem = rev = null; focus = null; view = 'play'; start = 'login'; ['', '-visto', '-inv', '-borr', '-push'].forEach(k => store(KEY + k, null)); }
 const lock = b => document.querySelectorAll('main .b, #dlg .b').forEach(x => { if (b) { x.dataset.was = x.disabled ? 1 : ''; x.disabled = true; } else if ('was' in x.dataset) { x.disabled = x.dataset.was === '1'; delete x.dataset.was; } });
 async function act(fn, o, after) {
   if (busy) return false; busy = true; lock(true);
@@ -1358,8 +1374,8 @@ async function refresh(force) {
   try {
     const d = await rpc('af_novedades', auth({p_v: S && !force ? S.v : ''}));
     if (busy || lr) return;
-    if (!d.igual) { setState(d); render(); } else if (net) { net = ''; render(); }
-    daily();
+    if (!d.igual) { setState(d); render(); if (S.avisos && !document.hidden) rpc('af_visto', auth()).catch(() => {}); } else if (net) { net = ''; render(); }
+    daily(); syncPush();
   } catch (e) {
     if (/ya no existe|no es válido/.test(e.message)) { forget(); render(); toast(re ? 'Tu acceso anterior ya no vale. Usa el enlace nuevo.' : 'Este acceso ya no vale. Entra con tu usuario y contraseña.'); }
     else if (net !== e.message) { net = e.message; render(); }
@@ -1386,7 +1402,7 @@ const routes = () => ROUTES.filter(r => !r.adult || S.deseo);
 const routeStep = r => S.preguntas.filter(p => p.q.r === r.id && p.estado !== 'pasada').length;
 const ronda = id => S.rondas.find(r => r.id === id), deRonda = id => S.preguntas.filter(p => p.ronda === id);
 const askById = id => S.preguntas.find(p => p.id === +id);
-const openTurn = () => S.preguntas.find(p => p.estado === 'abierta' && !p.dia && !p.ronda);
+const openTurn = () => S.preguntas.find(p => p.estado === 'abierta' && !p.dia && !p.ronda && !p.padre);
 function pickQ() {
   const cur = ui.q && ui.q.k;
   if (ui.route) {
@@ -1416,7 +1432,7 @@ function buildRound(tipo) {
     const A = fresh(q => ['abierta', 'frase', 'elige', 'escala'].includes(q.m) && !out.some(o => o.k === q.k));
     for (const f of [q => q.l === l && q.m === M[i] && !T.has(q.t), q => q.l === l && !T.has(q.t), q => !T.has(q.t), () => true]) { const c = A.filter(f); if (c.length) { const q = rnd(c); out.push(q); T.add(q.t); break; } }
   });
-  return out;
+  return out.sort((a, b) => a.l - b.l);
 }
 function dealCards() {
   const out = [], T = new Set();
@@ -1426,25 +1442,44 @@ function dealCards() {
   }
   ui.cards = out.sort((a, b) => a.l - b.l); ui.flip = null;
 }
-const forMe = p => p.estado === 'abierta' && !p.mia && !(p.q.m === 'reto' && p.autor === S.yo) && !(p.q.m === 'verdades' && p.autor !== S.yo && !p.frases);
+const forMe = p => p.estado === 'abierta' && !p.mia && !((p.q.m === 'reto' || p.padre) && p.autor === S.yo) && !(p.q.m === 'verdades' && p.autor !== S.yo && !p.frases);
 function news(p) { return p.notas.filter(n => !n.yo).length + (p.sureac ? 1 : 0) + (p.acierto != null && p.autor === S.yo ? 1 : 0); }
 const unread = p => p.estado === 'cerrada' && seen[p.id] != null && news(p) > seen[p.id];
 const mark = (k, v) => { if (seen[k] !== v) { seen[k] = v; store(KEY + '-visto', seen); } };
 const markSeen = p => mark(p.id, news(p));
 function pending() {
   const L = [];
-  for (const p of S.preguntas) if (p.estado === 'cerrada' && !p.ronda && seen[p.id] == null) L.push({k: 'reveal', id: p.id, at: p.cerrada, h: 'Hay respuestas por descubrir', d: p.q.q, b: 'Descubrir', l: p.q.l});
+  for (const p of S.preguntas) if (p.estado === 'cerrada' && !p.ronda && seen[p.id] == null) L.push({k: 'reveal', id: p.id, at: p.cerrada, h: p.padre ? `${other()} ha contestado a tu repregunta` : 'Hay respuestas por descubrir', d: p.q.q, b: p.padre ? 'Leer' : 'Descubrir', l: p.q.l});
   for (const r of S.rondas) if (r.estado === 'cerrada' && !seen['r' + r.id]) L.push({k: 'rr', id: r.id, at: r.cerrada, h: `${TIPO[r.tipo].n} completa`, d: 'Habéis contestado los dos. Toca descubrir qué ha salido.', b: 'Descubrir', l: 3});
   L.sort((a, b) => a.at < b.at ? -1 : 1);
   for (const r of S.rondas) if (r.estado === 'abierta') { const n = deRonda(r.id).filter(forMe).length; if (n) L.push({k: 'round', id: r.id, h: r.tipo === 'mixta' ? `${TIPO.mixta.n}: te ${n === 1 ? 'queda' : 'quedan'} ${n}` : `Te espera un ${TIPO[r.tipo].n}`, d: TIPO[r.tipo].d, b: r.tipo === 'mixta' && n < deRonda(r.id).length ? 'Seguir la ronda' : 'Jugar', l: 2}); }
-  for (const p of S.preguntas.filter(p => !p.ronda && forMe(p)).sort((a, b) => !!a.dia - !!b.dia)) L.push({k: 'ask', id: p.id, h: p.dia ? 'La pregunta del día te espera' : p.autor === S.yo ? 'Te falta contestar tu pregunta' : `${other()} te ha preguntado algo`, d: p.q.q, b: 'Contestar', l: p.q.l});
+  for (const p of S.preguntas.filter(p => !p.ronda && forMe(p)).sort((a, b) => !!a.dia - !!b.dia)) L.push({k: 'ask', id: p.id, h: p.padre ? `${other()} tira del hilo` : p.dia ? 'La pregunta del día te espera' : p.autor === S.yo ? 'Te falta contestar tu pregunta' : `${other()} te ha preguntado algo`, d: p.q.q, b: 'Contestar', l: p.q.l});
   return L;
 }
-const modeOpen = m => m === 'cartas' ? S.turno === S.yo && !openTurn() : (m !== 'duelo' || S.cuenta >= 10) && !S.rondas.some(r => r.tipo === m && r.estado === 'abierta');
+const modeOpen = m => m === 'memoria' ? !S.memoria.hoy && memSrc().length >= 6 : m === 'cartas' ? S.turno === S.yo && !openTurn() : (m !== 'duelo' || S.cuenta >= 10) && !S.rondas.some(r => r.tipo === m && r.estado === 'abierta');
 function nextMode() {
-  const seq = ['mixta', 'relampago', 'cartas', 'mixta', 'duelo'], n = S.rondas.length + S.preguntas.filter(p => !p.ronda && !p.dia).length;
+  const seq = ['mixta', 'relampago', 'cartas', 'memoria', 'mixta', 'duelo'], n = S.rondas.length + S.preguntas.filter(p => !p.ronda && !p.dia && !p.padre).length;
   for (let i = 0; i < seq.length; i++) if (modeOpen(seq[(n + i) % seq.length])) return seq[(n + i) % seq.length];
   return null;
+}
+/* ¿Te acuerdas? Solo respuestas ligeras, ya descubiertas y que ninguno ha apartado */
+const esTexto = p => ['abierta', 'frase'].includes(p.q.m);
+const memOk = p => p.estado === 'cerrada' && p.q.l <= 2 && p.q.t !== 'deseo' && !p.padre && !!p.suya && (esTexto(p) ? !!p.suya.v : p.q.m === 'elige' ? p.suya.p !== 'x' : p.q.m === 'escala');
+function memSrc() { const U = new Map(); for (const p of S.preguntas) if (memOk(p) && !p.xmia && !p.xsuya && (p.ronda ? seen['r' + p.ronda] : seen[p.id] != null)) U.set(p.q.k, p); return [...U.values()]; }
+const corta = t => t.length > 240 ? t.slice(0, 240).trimEnd() + '…' : t;
+function memStart() {
+  const src = memSrc(), T = shuffle(src.filter(esTexto)), O = shuffle(src.filter(p => !esTexto(p))), pick = T.slice(0, Math.max(4, 6 - O.length)), qs = shuffle([...pick, ...O].slice(0, 6));
+  mem = {i: 0, ok: 0, pick: null, qs: qs.map((p, n) => {
+    if (p.q.m === 'elige') return {h: p.q.q, c: CTX[p.q.k], l: `¿Qué eligió ${other()}?`, o: [p.q.a, p.q.b], r: p.suya.p === 'a' ? 0 : 1};
+    if (p.q.m === 'escala') { const o = shuffle([1,2,3,4,5,6,7,8,9,10].filter(x => x !== +p.suya.s)).slice(0, 3).concat(+p.suya.s).sort((a, b) => a - b); return {h: p.q.q, l: `¿Qué nota puso ${other()}?`, o, r: o.indexOf(+p.suya.s)}; }
+    const otras = shuffle(S.preguntas.filter(x => memOk(x) && esTexto(x) && x.q.k !== p.q.k && x.q.m === p.q.m && x.suya.v.trim().toLowerCase() !== p.suya.v.trim().toLowerCase())).slice(0, 2);
+    const quien = p.mia && p.mia.v && p.mia.v.trim().toLowerCase() !== p.suya.v.trim().toLowerCase();
+    if (quien && (n % 2 || otras.length < 2)) { const suya = Math.random() < .6; return {h: p.q.q, d: corta(suya ? p.suya.v : p.mia.v), l: '¿Quién dijo esto?', o: [S.mi, other()], r: suya ? 1 : 0}; }
+    if (otras.length < 2) return null;
+    const o = shuffle([p, ...otras]); return {h: `¿A qué contestaba ${other()}?`, d: corta(p.suya.v), l: 'Elige la pregunta', o: o.map(x => x.q.q), r: o.indexOf(p)};
+  }).filter(Boolean)};
+  if (mem.qs.length < 3) { mem = null; return toast('Hacen falta más respuestas distintas. Jugad un poco más y volved.'); }
+  focus = {k: 'mem'}; render(true);
 }
 /* Las mismas tres para los dos; no repite las que ya habéis aceptado */
 function weekMissions() {
@@ -1496,6 +1531,7 @@ function codeDlg(code, user) {
 function answerForm(p, extra = '') {
   const q = p.q, d = draft[p.id] || {}, mine = p.autor === S.yo, R = !!p.ronda;
   let h, hint = R ? 'La ronda se descubre entera cuando hayáis contestado los dos.' : `${esc(other())} no verá tu respuesta hasta que haya contestado.`;
+  if (p.padre) hint = `${esc(other())} la leerá en cuanto la envíes.`;
   if (q.m === 'elige') h = btns(p.id, 'p', [['a', q.a], ['b', q.b]], d.p);
   else if (q.m === 'escala') h = btns(p.id, 's', ten, d.s);
   else if (q.m === 'verdades' && mine) { h = [0,1,2].map(n => `<label class="campo">Frase ${n + 1}<input data-f="t${n}" data-id="${p.id}" maxlength="300" value="${esc(d['t' + n])}"></label>`).join('') + `<fieldset><legend>La mentira es la…</legend>${btns(p.id, 'n', [[1,'1'],[2,'2'],[3,'3']], d.n)}</fieldset>`; hint = `${esc(other())} verá las tres frases, pero no cuál es la falsa.`; }
@@ -1509,6 +1545,40 @@ function answerForm(p, extra = '') {
   return `<div class="contesta">${h}<p>${hint}</p><div class="acciones" style="margin-top:4px"><button class="b p" data-a="answer" data-v="${p.id}">Enviar respuesta</button>${extra}<button class="t" data-a="pass" data-v="${p.id}">Prefiero pasar</button></div></div>`;
 }
 const val = (p, a) => { const q = p.q; if (!a) return ''; return q.m === 'elige' ? (a.p === 'a' ? q.a : a.p === 'b' ? q.b : 'Sin tiempo') : q.m === 'escala' ? `${a.s} de 10` : q.m === 'verdades' ? (a.t ? a.t.map((x, n) => `${n + 1}. ${x}${a.n === n + 1 ? ' (la mentira)' : ''}`).join('\n') : `Señaló la ${a.n}`) : a.v; };
+const HILO = ['¿Por qué?', 'Cuéntame un ejemplo', '¿Y ahora también?'];
+const padreDe = p => p.padre && askById(p.padre), hijos = p => S.preguntas.filter(x => x.padre === p.id && x.estado !== 'pasada');
+function hiloBox(p) {
+  const H = hijos(p), can = p.suya && !H.some(x => x.autor === S.yo) && !S.preguntas.some(x => x.padre === p.id && x.autor === S.yo);
+  if (!H.length && !can) return '';
+  return `<section class="hilos"><h2>Tirar del hilo</h2>${H.map(x => { const a = x.autor === S.yo ? x.suya : x.mia; return `<div class="hebra"><p><strong>${esc(x.autor === S.yo ? S.mi : other())}:</strong> ${esc(x.q.q)}</p>${a ? `<p class="dicho"><strong>${esc(x.autor === S.yo ? other() : S.mi)}:</strong> ${esc(a.v)}</p>${x.autor === S.yo && !hijos(x).length ? `<button class="t" data-a="open" data-v="${x.id}">Seguir preguntando</button>` : ''}` : forMe(x) ? `<button class="b p" data-a="hiloans" data-v="${x.id}">Contestar</button>` : `<p>Falta que conteste ${esc(other())}.</p>`}</div>`; }).join('')}
+  ${can ? `<p>Pregúntale algo más sobre su respuesta. Tienes una repregunta.</p><div class="ops">${[...(p.q.h ? [p.q.h] : []), ...HILO].map(t => `<button class="b" data-a="hilo" data-id="${p.id}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <form data-form="hilo" data-id="${p.id}"><label class="campo">O escribe la tuya<input name="hq" maxlength="300" required autocomplete="off"></label><button class="b">Preguntar</button></form>` : ''}</section>`;
+}
+/* Descubrir: primero una apuesta, después rascar */
+const APU = {elige: [['si', 'Sí'], ['no', 'No']], otro: [['mucho', 'Mucho'], ['algo', 'Algo'], ['nada', 'Nada']]};
+const porVer = p => seen[p.id] == null && !p.padre && !!p.mia && !!p.suya, conApuesta = p => ['elige', 'escala', 'abierta', 'frase'].includes(p.q.m);
+const parecido = p => p.q.m === 'elige' ? (same(p) ? 'si' : 'no') : p.q.m === 'escala' ? (d => d <= 1 ? 'mucho' : d <= 3 ? 'algo' : 'nada')(Math.abs(p.mia.s - p.suya.s)) : null;
+function descubre(p) {
+  if (rev?.id !== p.id) rev = {id: p.id, bet: null, go: !conApuesta(p)};
+  const n = p.suya.v ? p.suya.v.trim().split(/\s+/).length : 0, L = APU[p.q.m] || APU.otro;
+  const mia = `<div><h2>${esc(S.mi)}</h2><p class="dicho">${esc(val(p, p.mia))}</p></div>`;
+  if (!rev.go) return `<div class="dos res">${mia}<div><h2>${esc(other())}</h2><p>${n ? `Ha escrito ${pl(n, 'palabra', 'palabras')}.` : 'Ya ha contestado.'}</p></div></div><fieldset class="sep"><legend>${p.q.m === 'elige' ? '¿Habréis elegido lo mismo?' : '¿Os vais a parecer?'}</legend><div class="ops">${L.map(([v, t]) => `<button class="b" data-a="apuesta" data-v="${v}">${t}</button>`).join('')}<button class="t" data-a="apuesta" data-v="">Sin apostar</button></div></fieldset>`;
+  return `<div class="dos res">${mia}<div><h2>${esc(other())}</h2><div class="rasca"><p class="dicho" aria-hidden="true">${esc(val(p, p.suya))}</p><canvas aria-hidden="true"></canvas></div><p class="rtxt">Rasca con el dedo o el ratón.</p></div></div><div class="acciones"><button class="b p" data-a="destapa" data-v="${p.id}">Descubrir sin rascar</button></div>`;
+}
+function rasca() {
+  const c = $('.rasca canvas'); if (!c) return;
+  const w = c.clientWidth, h = c.clientHeight, x = c.getContext('2d'), N = 14, M = 6, hit = new Set(); let on = false, last = null;
+  const k = Math.min(devicePixelRatio || 1, 2); c.width = w * k; c.height = h * k; x.scale(k, k);
+  const cs = getComputedStyle(document.body); x.fillStyle = cs.getPropertyValue('--boya').trim() || '#FFD23F'; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(10,26,48,.22)'; x.lineWidth = 2; for (let y = 10; y < h + 10; y += 16) { x.beginPath(); for (let i = 0; i <= w; i += 8) x.lineTo(i, y + Math.sin(i / 14 + y) * 4); x.stroke(); }
+  x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineWidth = 46;
+  const at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const go = e => { if (!on) return; const [a, b] = at(e), [p, q] = last || [a, b]; x.beginPath(); x.moveTo(p, q); x.lineTo(a + .1, b); x.stroke();
+    for (let t = 0; t <= 1; t += .1) { const X = p + (a - p) * t, Y = q + (b - q) * t; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) if (Math.hypot((i + .5) * w / N - X, (j + .5) * h / M - Y) < 27) hit.add(i * M + j); }
+    last = [a, b]; if (hit.size > N * M * .5) { on = false; A.destapa(rev.id); } };
+  c.onpointerdown = e => { on = true; last = null; c.setPointerCapture(e.pointerId); go(e); }; c.onpointermove = go; c.onpointerup = c.onpointercancel = () => { on = false; last = null; };
+}
+const lineaApuesta = p => { if (rev?.id !== p.id || !rev.bet) return ''; const t = (APU[p.q.m] || APU.otro).find(x => x[0] === rev.bet)[1].toLowerCase(), r = parecido(p); return r ? (r === rev.bet ? ' Has acertado la apuesta.' : ` Habías apostado que ${p.q.m === 'elige' ? t : `os pareceríais ${t === 'nada' ? 'poco o nada' : t}`}.`) : `Habías apostado que os pareceríais ${t === 'nada' ? 'poco o nada' : t}. ¿Ha sido así?`; };
 const REAC = ['Me ha sorprendido', 'Me ha gustado', 'Yo también', 'Quiero saber más'];
 function result(p) {
   const q = p.q, mine = p.autor === S.yo, bet = q.m === 'adivina';
@@ -1516,15 +1586,18 @@ function result(p) {
   let line = '';
   if (q.m === 'elige') line = same(p) ? 'Coincidís.' : 'No coincidís. Preguntaos por qué.';
   if (q.m === 'escala') { const d = Math.abs(p.mia.s - p.suya.s); line = d ? `Os ${d === 1 ? 'separa' : 'separan'} ${pl(d, 'punto', 'puntos')}.` : 'La misma nota.'; }
+  line += lineaApuesta(p);
   if (q.m === 'verdades') line = p.mia.n === p.suya.n ? 'Mentira descubierta.' : 'La mentira ha colado.';
   if (bet) line = p.acierto == null ? (mine ? `Falta que ${esc(other())} diga si has acertado.` : '') : ['No hubo acierto.', 'Casi.', 'Acierto.'][p.acierto];
-  return `<div class="dos res">${blk(S.mi, p.mia, true)}${blk(other(), p.suya, false)}</div>${line ? `<p class="linea">${line}</p>` : ''}
+  return `<div class="dos res ${rev?.id === p.id && rev.fx ? 'abre' : ''}">${blk(S.mi, p.mia, true)}${blk(other(), p.suya, false)}</div>${line ? `<p class="linea">${line}</p>` : ''}
   ${bet && !mine && p.acierto == null ? `<fieldset class="sep"><legend>¿Ha acertado ${esc(other())}?</legend><div class="ops">${[['2','Sí'],['1','Casi'],['0','No']].map(([v, n]) => `<button class="b" data-a="hit" data-id="${p.id}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>` : ''}
   <fieldset class="sep"><legend>Tu reacción</legend><div class="ops">${REAC.map(r => `<button class="b" data-a="react" data-id="${p.id}" data-v="${r}" aria-pressed="${p.mireac === r}">${r}</button>`).join('')}</div></fieldset>
   ${p.sureac ? `<p class="linea">${esc(other())}: ${esc(p.sureac)}.</p>` : ''}
+  ${hiloBox(p)}
   <div class="charla">${p.notas.length ? `<ul>${p.notas.map(n => `<li class="${n.yo ? 'mio' : ''}"><strong>${esc(n.yo ? S.mi : other())}</strong> ${esc(n.texto)}</li>`).join('')}</ul>` : ''}
   <form data-form="note" data-id="${p.id}"><label class="campo">Seguir hablando<textarea data-note="${p.id}" maxlength="2000" rows="2">${esc(draft['n' + p.id])}</textarea></label><div class="ops">
-  <button class="b">Enviar comentario</button>${q.h ? `<button type="button" class="t" data-a="usehilo" data-id="${p.id}">Usar repregunta: «${esc(q.h)}»</button>` : ''}</div></form></div>`;
+  <button class="b">Enviar comentario</button></div></form></div>
+  ${memOk(p) || (p.mia && p.q.l <= 2 && esTexto(p) && !p.padre) ? `<p class="pie"><button class="t" data-a="noolvida" data-id="${p.id}">${p.xmia ? 'Volver a usar esta pregunta en ¿Te acuerdas?' : 'No usar esta pregunta en ¿Te acuerdas?'}</button></p>` : ''}`;
 }
 function roundResult(r) {
   const qs = deRonda(r.id).filter(p => p.estado === 'cerrada');
@@ -1538,6 +1611,14 @@ function roundResult(r) {
 
 /* ---------- vista: jugar ---------- */
 const sonda = (lv, cap, sel) => `<div class="sonda" role="group" aria-label="Intensidad"${cap < 5 ? ' title="Los niveles apagados se abren cuando los dos los elegís en Perfil"' : ''}>${[1,2,3,4,5].map(l => `<button data-a="level" data-v="${l}" class="${l === lv ? 'aqui' : ''}" aria-pressed="${sel === l}" ${l > cap || sel == null ? 'disabled' : ''} title="${l > cap ? 'Por encima del nivel acordado' : LEVELS[l].d}"><i></i><span>${LEVELS[l].n}</span></button>`).join('')}${sel == null ? '' : `<button class="todas" data-a="level" data-v="0" aria-pressed="${!sel}"><span>Mezclar niveles</span></button>`}</div>`;
+const vMem = () => {
+  const q = mem.qs[mem.i], n = mem.qs.length, su = S.memoria.suya;
+  if (mem.fin && S.memoria.hoy) return [2, `${home}<div class="cab"><h1>Aciertas ${mem.ok} de ${n}</h1><p>${mem.ok === n ? 'No se te escapa nada.' : mem.ok >= n / 2 ? 'Buena memoria.' : 'Hoy tocaba repasar.'} ${su ? `La última vez, ${esc(other())} acertó ${su[0]} de ${su[1]}. ` : ''}Mañana puedes jugar otra.</p></div><div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`];
+  const done = mem.pick != null;
+  return [2, `${home}<div class="mem"><p class="tema"><strong>¿Te acuerdas? ${mem.i + 1} de ${n}.</strong> ${pl(mem.ok, 'acierto', 'aciertos')}</p>${q.c ? `<p class="ctx">${esc(q.c)}</p>` : ''}<h1 class="pregunta ${q.h.length > 85 ? 'larga' : ''}">${esc(q.h)}</h1>${q.d ? `<blockquote class="dicho">${esc(q.d)}</blockquote>` : ''}
+  <fieldset class="sep"><legend>${esc(q.l)}</legend><div class="frases">${q.o.map((o, i) => `<button class="b ${done ? (i === q.r ? 'bien' : i === mem.pick ? 'mal' : '') : ''}" data-a="mempick" data-v="${i}" ${done ? 'disabled' : ''}>${esc(o)}${done && i === q.r ? '<span class="sr"> (correcta)</span>' : ''}</button>`).join('')}</div></fieldset>
+  ${done ? `<p class="linea" role="status">${mem.pick === q.r ? 'Bien.' : `No. Era «${esc(corta(String(q.o[q.r])))}».`}</p><div class="acciones"><button class="b p" data-a="memnext">${mem.i < n - 1 ? 'Siguiente' : 'Ver el resultado'}</button></div>` : ''}</div>`];
+};
 const home = '<p class="volver"><button class="t" data-a="home">Volver al inicio</button></p>';
 const frame = (lv, html) => [lv, `${home}<div class="ask">${sonda(lv, S.tope, null)}<div>${html}</div></div>`];
 const goal = h => ({10: 'abrir el Duelo', 25: 'el primer premio', 50: 'las preguntas exclusivas', 75: 'la Cápsula'})[h.n] || (h.g ? 'un premio grande' : 'el próximo premio');
@@ -1545,18 +1626,19 @@ const nextHito = () => HITOS.find(h => S.cuenta < h.n);
 
 function vHub() {
   const L = pending(), n = L[0], m = !n && nextMode(), su = esc(other());
-  const wait = [...S.rondas.filter(r => r.estado === 'abierta' && !deRonda(r.id).some(forMe)).map(r => TIPO[r.tipo].n), ...S.preguntas.filter(p => p.estado === 'abierta' && !p.ronda && !forMe(p)).map(p => p.dia ? (p.dia === S.hoy ? 'Pregunta del día' : `Pregunta del ${fdate(p.dia)}`) : 'La última pregunta elegida')];
+  const wait = [...S.rondas.filter(r => r.estado === 'abierta' && !deRonda(r.id).some(forMe)).map(r => TIPO[r.tipo].n), ...S.preguntas.filter(p => p.estado === 'abierta' && !p.ronda && !forMe(p)).map(p => p.padre ? 'Tu repregunta' : p.dia ? (p.dia === S.hoy ? 'Pregunta del día' : `Pregunta del ${fdate(p.dia)}`) : 'La última pregunta elegida')];
   const main = n ? `<h1>${esc(n.h)}</h1><p class="hilo">${esc(n.d)}</p><div class="acciones"><button class="b p grande" data-a="go">${n.b}</button></div>${L.length > 1 ? `<p class="hilo">Después ${L.length === 2 ? 'te espera una cosa más' : `te esperan ${L.length - 1} cosas más`}.</p>` : ''}`
     : m ? `<h1>¿Jugamos?</h1><p class="hilo">Ahora toca <strong>${TIPO[m].n}</strong>. ${TIPO[m].d}</p><div class="acciones"><button class="b p grande" data-a="go">Jugar</button></div>`
     : `<h1>Ahora le toca a ${su}</h1><p class="hilo">Has contestado todo. Esta pantalla se actualiza sola.</p><div class="acciones"><button class="b p grande" data-a="nudge">Avisar por WhatsApp</button></div>`;
-  const row = k => { const o = modeOpen(k), lockd = k === 'duelo' && S.cuenta < 10; return `<li><div><h2>${TIPO[k].n}</h2><p>${TIPO[k].d}</p></div>${o ? `<button class="b" data-a="mode" data-v="${k}">Empezar</button>` : `<span>${lockd ? 'Se abre a las 10 preguntas' : k === 'cartas' ? (S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`) : 'En curso'}</span>`}</li>`; };
+  const row = k => { const o = modeOpen(k), lockd = k === 'duelo' && S.cuenta < 10, mm = k === 'memoria' && S.memoria, ms = mm && (mm.mia || mm.suya) ? ` ${mm.mia ? `Tu última: ${mm.mia[0]} de ${mm.mia[1]}. ` : ''}${mm.suya ? `${su}: ${mm.suya[0]} de ${mm.suya[1]}.` : ''}` : ''; return `<li><div><h2>${TIPO[k].n}</h2><p>${TIPO[k].d}${ms}</p></div>${o ? `<button class="b" data-a="mode" data-v="${k}">Empezar</button>` : `<span>${mm ? (mm.hoy ? 'Mañana, otra' : 'Aún faltan respuestas ligeras') : lockd ? 'Se abre a las 10 preguntas' : k === 'cartas' ? (S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`) : 'En curso'}</span>`}</li>`; };
   const h = nextHito(), prev = h ? (HITOS[HITOS.indexOf(h) - 1]?.n || 0) : 0, prize = HITOS.find(x => x.p && S.cuenta >= x.n && !S.premios.some(w => w.hito === x.n));
   const mo = 'mision:' + monday(), mp = S.planes.find(x => x.origen === mo), mt = weekMissions();
   const np = S.planes.filter(x => !x.hecho && x.fecha && x.fecha >= S.hoy).sort((a, b) => a.fecha < b.fecha ? -1 : 1)[0], caps = S.capsulas.filter(c => c.texto && !seen['c' + c.id]);
   return [2, `<div class="hub"><div>${main}${wait.length && (n || m) ? `<p class="espera">Esperando a ${su}: ${esc(wait.join(', '))}. <button class="t" data-a="nudge">Avisar</button></p>` : ''}
-    <section class="modos"><h2 class="sr">Elegir modo</h2><ul>${['mixta', 'relampago', 'duelo', 'cartas'].map(row).join('')}<li><div><h2>Elegir a mano</h2><p>Buscas tú la pregunta por nivel, tema o ruta, o escribes una propia.</p></div>${modeOpen('cartas') ? '<button class="b" data-a="mode" data-v="choose">Buscar</button>' : `<span>${S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`}</span>`}</li></ul></section></div>
-    <aside>${caps.length ? `<section><h2>Se ha abierto una cápsula</h2><button class="b" data-a="tab" data-v="hitos">Leerla</button></section>` : ''}
+    <section class="modos"><h2 class="sr">Elegir modo</h2><ul>${['mixta', 'relampago', 'memoria', 'duelo', 'cartas'].map(row).join('')}<li><div><h2>Elegir a mano</h2><p>Buscas tú la pregunta por nivel, tema o ruta, o escribes una propia.</p></div>${modeOpen('cartas') ? '<button class="b" data-a="mode" data-v="choose">Buscar</button>' : `<span>${S.turno === S.yo ? 'Hay una pregunta en curso' : `Turno de ${su}`}</span>`}</li></ul></section></div>
+    <aside>${pushAsk() ? `<section><h2>Entérate cuando conteste</h2><p>${pushAsk() === 'ios' ? 'En iPhone, primero instala A fondo: en Safari, Compartir y «Añadir a pantalla de inicio». Ábrela desde el icono y entra con tu usuario.' : 'Un aviso en este dispositivo cuando haya algo que ver. No enseña preguntas ni respuestas.'}</p><div class="ops">${pushAsk() === 'ios' ? '' : '<button class="b p" data-a="push">Activar avisos</button>'}<button class="t" data-a="nopush">Ahora no</button></div></section>` : ''}${caps.length ? `<section><h2>Se ha abierto una cápsula</h2><button class="b" data-a="tab" data-v="hitos">Leerla</button></section>` : ''}
     <section><h2>${h ? `${pl(h.n - S.cuenta, 'pregunta', 'preguntas')} para ${goal(h)}` : 'Todos los hitos cumplidos'}</h2>${h ? `<div class="avance" role="img" aria-label="${S.cuenta} de ${h.n}"><u style="width:${(S.cuenta - prev) / (h.n - prev) * 100}%"></u></div>` : ''}<p>Lleváis ${S.cuenta}.${prize ? ' Tenéis un premio por abrir.' : ''}</p>${prize ? '<button class="b" data-a="tab" data-v="hitos">Abrir premio</button>' : ''}</section>
+    <section><h2>${S.pausa ? 'En pausa' : S.semana >= 3 ? 'Esta semana ya cuenta' : 'Semana en marcha'}</h2>${S.pausa ? '<p>Sin recordatorios hasta que volváis. Lo que lleváis no se pierde.</p>' : `<div class="dias" role="img" aria-label="${S.semana} de 3 días">${[1, 2, 3].map(i => `<i class="${i <= S.semana ? 'si' : ''}"></i>`).join('')}</div><p>${S.semana >= 3 ? 'Habéis jugado tres días o más.' : 'Cuenta cuando los dos jugáis tres días, los que queráis.'}</p>`}<p>${S.semanas ? `Lleváis <strong>${pl(S.semanas, 'semana', 'semanas')}</strong>.` : 'Las semanas se suman y nunca vuelven a cero.'}</p><button class="t" style="padding:0" data-a="pausa">${S.pausa ? 'Quitar la pausa' : 'Poner en pausa'}</button></section>
     <section><h2>Misión de la semana</h2>${mp ? `<p>${esc(mp.titulo)}</p><p><strong>${mp.hecho ? 'Cumplida.' : 'Está en vuestros planes.'}</strong></p>` : `<p>Elige una para los dos:</p><div class="misiones">${mt.map(x => `<button data-a="mission" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}</section>
     ${S.tope < 5 ? `<section><h2>Jugáis hasta ${LEVELS[S.tope].n}</h2><p>${S.milvl > S.tope ? `Tú has elegido ${LEVELS[S.milvl].n}, pero se aplica el nivel más bajo de los dos.` : `Tienes puesto ${LEVELS[S.milvl].n}. Para bajar más, tenéis que subirlo los dos.`}</p>${S.milvl > S.tope ? '<button class="b" data-a="deeper">Hablarlo por WhatsApp</button>' : '<button class="b" data-a="tab" data-v="perfil">Cambiar mi nivel</button>'}</section>` : ''}
     <section><h2>Próximo plan</h2>${np ? `<p>${esc(np.titulo)}<br><strong>${np.fecha === S.hoy ? 'Hoy' : fdate(np.fecha, {weekday: 'long', day: 'numeric', month: 'long'})}</strong></p>` : '<p>No hay ninguno con fecha.</p>'}<button class="t" style="padding:0" data-a="tab" data-v="planes">Ver planes</button></section></aside></div>`];
@@ -1566,7 +1648,7 @@ function vChoose() {
   if (!ui.q) pickQ();
   const q = ui.q, lv = q ? q.l : ui.level || 1, r = ui.route && ROUTES.find(x => x.id === ui.route), tl = ui.themes.length;
   const f = `<div class="filtros"><label><span class="sr">Ruta</span><select data-c="route">${opt('', 'Sin ruta', ui.route)}${routes().map(x => opt(x.id, `Ruta: ${x.n}`, ui.route)).join('')}</select></label>
-  ${r ? `<span>Paso ${Math.min(routeStep(r) + 1, r.s.length)} de ${r.s.length}. ${r.d}</span>` : `<label><span class="sr">Dinámica</span><select data-c="mode">${opt('', 'Todas las dinámicas', ui.mode)}${Object.keys(MODES).map(m => opt(m, MODES[m].n, ui.mode)).join('')}</select></label>
+  ${r ? `<span>Paso ${Math.min(routeStep(r) + 1, r.s.length)} de ${r.s.length}. ${r.d}</span>` : `<label><span class="sr">Dinámica</span><select data-c="mode">${opt('', 'Todas las dinámicas', ui.mode)}${Object.keys(MODES).filter(m => m !== 'hilo').map(m => opt(m, MODES[m].n, ui.mode)).join('')}</select></label>
   <details class="temas"><summary>${!tl ? 'Todos los temas' : tl === 1 ? THEMES[ui.themes[0]] : tl + ' temas'}</summary><div class="panel">${Object.keys(THEMES).filter(t => S.deseo || t !== 'deseo').map(t => `<label><input type="checkbox" data-c="theme" value="${t}" ${ui.themes.includes(t) ? 'checked' : ''}>${THEMES[t]}</label>`).join('')}<button data-a="alltheme">Volver a todos los temas</button></div></details>`}</div>`;
   const b = !q ? `<div class="vacio"><h1>${r ? 'Ruta terminada' : 'No quedan preguntas con estos filtros'}</h1><button class="b p" data-a="clear">${r ? 'Salir de la ruta' : 'Quitar filtros'}</button></div>`
     : `<p class="tema">${th(q)}. ${md(q)}${q.x ? '. <strong>Exclusiva</strong>' : ''}</p>${title(q)}<p class="hilo">${MODES[q.m].d}</p><div class="acciones"><button class="b p" data-a="ask">Preguntar esto</button><button class="b" data-a="next">Ver otra</button></div>
@@ -1603,17 +1685,22 @@ function vFocus() {
   if (focus.k === 'choose') return vChoose();
   if (focus.k === 'cards') return vCards();
   if (focus.k === 'round') { const r = ronda(focus.id); if (!r) return null; if (r.estado === 'cerrada') { focus = {k: 'rr', id: r.id}; ui.ri = 0; return vFocus(); } return r.estado === 'abierta' ? vRound(r) : null; }
+  if (focus.k === 'mem') return mem ? vMem() : null;
   if (focus.k === 'rr') {
     const r = ronda(focus.id); if (!r) return null;
     const qs = deRonda(r.id).filter(p => p.estado === 'cerrada');
     if (r.tipo !== 'mixta') { mark('r' + r.id, 1); qs.forEach(markSeen); const [l, h] = roundResult(r); return [l, `${home}${h}<div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`]; }
-    ui.ri = Math.min(ui.ri, qs.length - 1); const p = qs[ui.ri], last = ui.ri === qs.length - 1; markSeen(p); if (last) mark('r' + r.id, 1);
+    ui.ri = Math.min(ui.ri, qs.length - 1); const p = qs[ui.ri], last = ui.ri === qs.length - 1;
+    if (porVer(p)) return frame(p.q.l, `<p class="tema"><strong>Ronda mixta, ${ui.ri + 1} de ${qs.length}.</strong> ${th(p.q)}${last && qs.length > 1 ? '. La última, la más honda' : ''}</p>${title(p.q)}${descubre(p)}`);
+    markSeen(p); if (last) mark('r' + r.id, 1);
     return frame(p.q.l, `<p class="tema"><strong>Ronda mixta, ${ui.ri + 1} de ${qs.length}.</strong> ${th(p.q)}</p>${title(p.q)}${result(p)}<div class="acciones"><button class="b p" data-a="${last ? 'goon' : 'rnext'}">${last ? 'Seguir' : 'Descubrir la siguiente'}</button>${ui.ri ? '<button class="b" data-a="rprev">Anterior</button>' : ''}</div>`);
   }
   const p = askById(focus.id); if (!p) return null;
-  if (p.estado === 'cerrada') { markSeen(p); return frame(p.q.l, `<p class="tema"><strong>Respuestas descubiertas.</strong> ${th(p.q)}</p>${title(p.q)}${result(p)}<div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`); }
+  const pa = padreDe(p), ctx = pa ? `<div class="deque"><p>${esc(pa.q.q)}</p><p class="dicho"><strong>${esc(p.autor === S.yo ? other() : S.mi)}:</strong> ${esc(val(pa, p.autor === S.yo ? pa.suya : pa.mia))}</p></div>` : '';
+  if (p.estado === 'cerrada' && porVer(p)) return frame(p.q.l, `<p class="tema"><strong>Habéis contestado los dos.</strong> ${th(p.q)}</p>${title(p.q)}${descubre(p)}`);
+  if (p.estado === 'cerrada') { markSeen(p); return frame(p.q.l, `<p class="tema"><strong>${pa ? 'Tirando del hilo' : 'Respuestas descubiertas'}.</strong> ${th(p.q)}</p>${ctx}${title(p.q)}${result(p)}<div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`); }
   if (!forMe(p)) return null;
-  return frame(p.q.l, `<p class="tema"><strong>${p.dia ? 'Pregunta del día' : p.autor === S.yo ? 'La has elegido tú' : `La ha elegido ${esc(other())}`}.</strong> ${th(p.q)}. ${md(p.q)}</p>${title(p.q)}${answerForm(p)}`);
+  return frame(p.q.l, `<p class="tema"><strong>${pa ? `${esc(other())} tira del hilo` : p.dia ? 'Pregunta del día' : p.autor === S.yo ? 'La has elegido tú' : `La ha elegido ${esc(other())}`}.</strong> ${th(p.q)}. ${pa ? '' : md(p.q)}</p>${ctx}${title(p.q)}${answerForm(p)}`);
 }
 function vPlay() {
   if (!S.unida) return [2, `<div class="cab"><h1>La sala está lista</h1><p>Manda la invitación. En cuanto se una, empieza la partida. El enlace solo sirve una vez.</p></div>
@@ -1625,7 +1712,7 @@ function vPlay() {
 /* ---------- vista: respuestas ---------- */
 function logList() {
   const s = ui.log.trim().toLowerCase(), has = t => !s || t.toLowerCase().includes(s);
-  const L = [...S.preguntas.filter(p => p.estado === 'cerrada' && (!p.ronda || ronda(p.ronda).tipo === 'mixta') && (!p.ronda || seen[p.id] != null) && has([p.q.q, val(p, p.mia), val(p, p.suya), th(p.q), ...p.notas.map(n => n.texto)].join(' '))).map(p => ({p, at: p.cerrada, id: p.id})),
+  const L = [...S.preguntas.filter(p => p.estado === 'cerrada' && !p.padre && (!p.ronda || ronda(p.ronda).tipo === 'mixta') && seen[p.id] != null && has([p.q.q, ...hijos(p).flatMap(x => [x.q.q, val(x, x.mia || x.suya)]), val(p, p.mia), val(p, p.suya), th(p.q), ...p.notas.map(n => n.texto)].join(' '))).map(p => ({p, at: p.cerrada, id: p.id})),
     ...S.rondas.filter(r => r.estado === 'cerrada' && r.tipo !== 'mixta' && seen['r' + r.id] && has(TIPO[r.tipo].n + ' ' + deRonda(r.id).map(p => p.q.q).join(' '))).map(r => ({r, at: r.cerrada, id: r.id}))].sort((a, b) => a.at === b.at ? b.id - a.id : a.at < b.at ? 1 : -1);
   if (!L.length) return `<p class="vacio">${s ? 'Nada coincide con esa búsqueda.' : 'Aquí aparecerán las preguntas cuando hayáis contestado los dos.'}</p>`;
   return `<ul class="dl">${L.map(({p, r}) => {
@@ -1664,7 +1751,7 @@ function vHitos() {
   const h = nextHito(), won = S.premios.filter(w => w.ganado), mine = S.premios.filter(w => w.mio && !w.ganado), [sn, sg] = S.suspremios;
   const li = x => { const ok = S.cuenta >= x.n, w = S.premios.find(y => y.hito === x.n); return `<li class="${ok ? 'ok' : ''}"><i>${x.n}</i><div><h3>${x.t}</h3><p>${w ? `Os tocó: <strong>${esc(w.texto)}</strong>` : x.d}</p></div><div class="ops">${ok && x.p && !w ? `<button class="b p" data-a="prize" data-v="${x.n}">Abrir premio</button>` : ok && x.n === 75 ? '<button class="b" data-a="capsule">Escribir carta</button>' : ''}${ok && x.n === 100 ? '<button class="b" data-a="story">Ver vuestra historia</button>' : ''}</div></li>`; };
   S.capsulas.forEach(c => c.texto && mark('c' + c.id, 1));
-  return [1, `<div class="cab"><h1>Lleváis ${pl(S.cuenta, 'pregunta', 'preguntas')}</h1><p>${h ? `${h.n - S.cuenta === 1 ? 'Falta una' : `Faltan ${h.n - S.cuenta}`} para ${goal(h)}. ` : ''}Pasar una pregunta no resta. Un Relámpago entero cuenta como una. Los hitos nunca suben el nivel que habéis acordado.</p></div>
+  return [1, `<div class="cab"><h1>Lleváis ${pl(S.cuenta, 'pregunta', 'preguntas')}</h1><p>${h ? `${h.n - S.cuenta === 1 ? 'Falta una' : `Faltan ${h.n - S.cuenta}`} para ${goal(h)}. ` : ''}Pasar una pregunta no resta y contestar una repregunta también suma. Un Relámpago entero cuenta como una. Los hitos nunca suben el nivel que habéis acordado.</p></div>
   <ol class="hitos">${HITOS.map(li).join('')}</ol>
   <section class="sec"><h2>Premios guardados</h2><p>Escribe cosas que harías por los dos o con los dos. ${esc(other())} no las ve hasta que toquen. ${esc(other())} ha guardado ${pl(sn, 'normal', 'normales')} y ${pl(sg, 'grande', 'grandes')}.</p>
   <form class="form" data-form="prize"><label class="campo">Premio<input name="t" maxlength="200" required autocomplete="off" placeholder="Desayuno en la cama, una tarde sin móvil…"></label><label class="check"><input type="checkbox" name="g"><span>Es un premio grande, para los hitos de 100, 200, 300…</span></label><div><button class="b">Guardar en secreto</button></div></form>
@@ -1685,13 +1772,13 @@ function mapa() {
   <div class="mapa"><div class="mh" aria-hidden="true"><div></div><div>${[1,2,3,4,5].map(l => `<span>${LEVELS[l].n}</span>`).join('')}</div></div>${Object.keys(THEMES).filter(t => S.deseo || t !== 'deseo').map(t => { const d = D.filter(p => p.q.t === t), mx = d.reduce((m, p) => Math.max(m, p.q.l), 0), x = mx * 20 - 10; return `<div class="mf"><span>${THEMES[t]}</span><span class="mb" role="img" aria-label="${mx ? `Hasta ${LEVELS[mx].n}, ${d.length} contestadas` : 'Sin explorar'}">${mx ? `<u style="width:${x}%"></u><em style="left:${x}%">${d.length}</em>` : ''}</span></div>`; }).join('')}</div>`;
 }
 function vStory() {
-  const D = S.preguntas.filter(p => p.estado === 'cerrada'), one = D.filter(p => p.mia && p.suya && p.mia.v && p.suya.v), first = one[0], talk = [...D].sort((a, b) => b.notas.length - a.notas.length)[0], deep = [...one].sort((a, b) => b.q.l - a.q.l || b.id - a.id)[0], cnt = {}; D.forEach(p => cnt[p.q.t] = (cnt[p.q.t] || 0) + 1);
+  const D = S.preguntas.filter(p => p.estado === 'cerrada' && (seen[p.id] != null || seen['r' + p.ronda])), one = D.filter(p => p.mia && p.suya && p.mia.v && p.suya.v), first = one[0], talk = [...D].sort((a, b) => b.notas.length - a.notas.length)[0], deep = [...one].sort((a, b) => b.q.l - a.q.l || b.id - a.id)[0], cnt = {}; D.forEach(p => cnt[p.q.t] = (cnt[p.q.t] || 0) + 1);
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => THEMES[x[0]]), done = S.planes.filter(p => p.hecho);
   const card = (t, p) => p ? `<section class="sec"><h2>${t}</h2><p class="cita">${esc(p.q.q)}</p><p class="dicho"><strong>${esc(S.mi)}</strong> ${esc(val(p, p.mia))}</p><p class="dicho"><strong>${esc(other())}</strong> ${esc(val(p, p.suya))}</p></section>` : '';
   return [3, `<p class="volver"><button class="t" data-a="back">Volver a hitos</button></p><div class="cab"><h1>${esc(S.mi)} y ${esc(other())}, a fondo</h1><p>Desde el ${fdate(D[0].cerrada, {day: 'numeric', month: 'long', year: 'numeric'})}: ${S.cuenta} preguntas, ${pl(D.reduce((a, p) => a + p.notas.length, 0), 'comentario', 'comentarios')} y ${pl(done.length, 'plan cumplido', 'planes cumplidos')}. Lo que más habéis hablado: ${top.join(', ').toLowerCase()}.</p></div>${card('La primera que contestasteis', first)}${card('De las más hondas', deep)}${talk && talk.notas.length ? card(`La que más dio que hablar, con ${pl(talk.notas.length, 'comentario', 'comentarios')}`, talk) : ''}${done.length ? `<section class="sec"><h2>Planes cumplidos</h2><ul class="prop">${done.map(p => `<li><span>${esc(p.titulo)}</span></li>`).join('')}</ul></section>` : ''}<div class="acciones"><button class="b p" data-a="print">Guardar como PDF</button><button class="b" data-a="export">Descargar todas las respuestas</button></div>`];
 }
 function exportHtml() {
-  const D = S.preguntas.filter(p => p.estado === 'cerrada' && (!p.ronda || seen[p.id] != null)), b = (n, t) => t ? `<p><b>${esc(n)}:</b> ${esc(t)}</p>` : '';
+  const D = S.preguntas.filter(p => p.estado === 'cerrada' && (p.ronda && ronda(p.ronda)?.tipo !== 'mixta' ? seen['r' + p.ronda] : seen[p.id] != null)), b = (n, t) => t ? `<p><b>${esc(n)}:</b> ${esc(t)}</p>` : '';
   return `<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>A fondo: ${esc(S.mi)} y ${esc(other())}</title><style>body{font:17px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#0A1A30}h2{font-size:1.15rem;margin:32px 0 4px}p{margin:4px 0;white-space:pre-wrap}small{color:#456}</style><h1>${esc(S.mi)} y ${esc(other())}</h1><p>Copia del ${fdate(S.hoy, {day: 'numeric', month: 'long', year: 'numeric'})}. ${D.length} preguntas.</p>${D.map(p => `<h2>${esc(p.q.q)}</h2><small>${fdate(p.cerrada, {day: 'numeric', month: 'long', year: 'numeric'})}. ${esc(th(p.q))}, ${LEVELS[p.q.l].n}</small>${b(S.mi, val(p, p.mia))}${b(other(), val(p, p.suya))}${p.notas.map(n => `<p>— <b>${esc(n.yo ? S.mi : other())}:</b> ${esc(n.texto)}</p>`).join('')}`).join('')}${S.planes.length ? `<h1>Planes</h1>${S.planes.map(p => `<h2>${esc(p.titulo)}</h2><small>${p.hecho ? 'Hecho' : p.fecha ? fdate(p.fecha) : 'Idea'}</small>${b('Nota', p.nota)}${b(S.mi, p.mirec)}${b(other(), p.surec)}`).join('')}` : ''}</html>`;
 }
 
@@ -1702,10 +1789,47 @@ const person = (n, l, d) => `<label class="campo">Tu nombre<input name="n" maxle
 const pass = (n, lab, ac) => `<label class="campo">${lab}<input type="password" name="${n}" required ${ac === 'new-password' ? 'minlength="8"' : ''} maxlength="72" autocomplete="${ac}"></label>`;
 const userF = (v = '') => `<label class="campo">Usuario<input name="u" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(v)}"></label>`;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+/* ---------- avisos ---------- */
+const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, pushYo = () => me.sala + S.yo + (sub ? sub.endpoint.slice(-24) : '');
+const pushAsk = () => sub || !S.unida || load(KEY + '-nopush') || (pushOk && Notification.permission === 'denied') ? '' : pushOk ? 'si' : isIOS && !standalone ? 'ios' : '';
+function avisosBox() {
+  const h = S.avisos?.hora, on = sub && S.avisos?.n;
+  const txt = !pushOk ? (isIOS && !standalone ? 'En iPhone funcionan con iOS 16.4 o posterior y la aplicación instalada: en Safari, Compartir y «Añadir a pantalla de inicio». Ábrela desde el icono, entra y vuelve aquí.' : 'Este navegador no permite recibir avisos.')
+    : Notification.permission === 'denied' ? 'Este navegador los tiene bloqueados para A fondo. Permítelos en los ajustes de notificaciones del móvil o del navegador y vuelve a entrar.'
+    : on ? 'Activados en este dispositivo. Avisan de que hay algo que ver o contestar, sin enseñar preguntas ni respuestas, y nunca entre las 23 y las 8.' : 'Un aviso cuando haya algo que ver o contestar, sin enseñar preguntas ni respuestas. Nunca entre las 23 y las 8.';
+  return `<section class="sec"><h2>Avisos</h2><p>${txt}</p>${on ? `<label class="campo" style="max-width:320px">Recordatorio, si ese día no has jugado<select data-c="hora">${opt('', 'Sin recordatorio', h == null ? '' : null)}${Array.from({length: 15}, (_, i) => opt(String(i + 8), `A las ${i + 8}:00`, String(h))).join('')}</select></label><div class="ops" style="margin-top:14px"><button class="b" data-a="pushtest">Enviar uno de prueba</button><button class="t" data-a="pushoff">Desactivar en este dispositivo</button></div>` : pushOk && Notification.permission !== 'denied' ? '<button class="b" data-a="push">Activar avisos</button>' : ''}</section>`;
+}
+const pushSend = () => { const j = sub.toJSON().keys; return rpc('af_suscribir', auth({p_endpoint: sub.endpoint, p_p256dh: j.p256dh, p_auth: j.auth})); };
+async function pushOn() {
+  if (busy) return; busy = true; lock(true);
+  try {
+    // el permiso se pide lo primero: en iPhone tiene que salir directamente del toque
+    if (await Notification.requestPermission() !== 'granted') throw new Error('Sin permiso no se pueden enviar avisos. Puedes cambiarlo en los ajustes del navegador.');
+    const {clave} = await rpc('af_avisos_clave', {}); if (!clave) throw new Error('El servicio de avisos aún no está listo. Prueba en un par de minutos.');
+    const reg = await navigator.serviceWorker.ready, k = Uint8Array.from(atob(clave.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    try { sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: k}); }
+    catch { const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: k}); }
+    setState(await pushSend()); store(KEY + '-push', pushYo()); toast('Avisos activados en este dispositivo.');
+  } catch (e) { toast(/^(Sin|El serv|Este)/.test(e.message) || e.net ? e.message : 'Este navegador no ha podido activar los avisos.'); }
+  finally { busy = false; lock(false); render(); }
+}
+async function pushOff(quiet) {
+  const x = sub; if (!x) return;
+  try { const d = await rpc('af_desuscribir', auth({p_endpoint: x.endpoint})); await x.unsubscribe(); sub = null; store(KEY + '-push', null); if (!quiet) { setState(d); render(); toast('Avisos desactivados en este dispositivo.'); } }
+  catch (e) { if (quiet) throw e; toast(e.message); }
+}
+/* Si el navegador ya tenía avisos y la sala no lo sabe, los vuelve a enlazar */
+let syncing = false;
+async function syncPush() {
+  if (!sub || !S || !me || syncing || (load(KEY + '-push') === pushYo() && S.avisos?.n) || Notification.permission !== 'granted') return;
+  syncing = true;
+  try { const d = await pushSend(); store(KEY + '-push', pushYo()); if (!busy && !lr) { setState(d); render(); } } catch {} finally { setTimeout(() => { syncing = false; }, 60000); }
+}
 function vProfile() {
   return [1, `<div class="cab"><h1>Perfil</h1><p>${S.usuario ? `Entras como <strong>${esc(S.usuario)}</strong>. ` : ''}${S.unida ? `Ahora mismo jugáis hasta ${LEVELS[S.tope].n}${S.deseo ? ', con Deseo e intimidad activado' : ''}.` : 'Todavía no se ha unido nadie.'}</p></div>
   ${S.usuario ? '' : `<section class="sec" style="margin-top:0"><h2>Crea tu usuario</h2><p>Ahora tu acceso solo está en este navegador. Con usuario y contraseña podrás entrar desde cualquiera.</p><button class="b p" data-a="gate">Crear usuario</button></section>`}
   ${S.unida && !S.superfil ? `<section class="sec"><h2>¿${esc(other())} no puede entrar?</h2><p>Todavía no tiene usuario. Si ha perdido el acceso, crea un enlace para que vuelva a su sitio, con sus respuestas. Caduca en tres días, sirve una vez y anula su acceso anterior al usarlo.</p><button class="b" data-a="reinvite">Crear enlace para ${esc(other())}</button></section>` : ''}
+  ${avisosBox()}
   <section class="sec"><h2>Cómo quieres jugar</h2><form class="form" data-form="cfg">${person(S.mi, S.milvl, S.mideseo)}<div><button class="b p">Guardar</button></div></form></section>
   ${standalone ? '' : `<section class="sec"><h2>Instalar en el móvil</h2><p>${installEvt ? 'Se abre como una aplicación, con su icono.' : isIOS ? 'En Safari, pulsa Compartir y después «Añadir a pantalla de inicio». Al abrirla la primera vez, entra con tu usuario.' : 'En Chrome para Android, abre el menú de tres puntos y elige «Añadir a pantalla de inicio» o «Instalar aplicación».'}</p>${installEvt ? '<button class="b" data-a="install">Instalar</button>' : ''}</section>`}
   <section class="sec"><h2>Entrar desde otro dispositivo</h2><p>${S.usuario ? 'Usa tu usuario y contraseña, o este código QR para no escribirlos.' : 'Este código QR es tu acceso personal.'} Quien lo tenga entra como tú: no lo compartas.</p><button class="b" data-a="copyme">Mostrar código QR y enlace</button></section>
@@ -1746,6 +1870,7 @@ function render(top) {
     if (temas && $('.temas')) $('.temas').open = true; if (prop && $('.propia')) $('.propia').open = true;
     if (sel) { try { const e = $('main ' + sel); if (e) { e.focus({preventScroll: true}); if (pos && pos[0] != null) e.setSelectionRange(...pos); } } catch {} }
   } else scrollTo(0, 0);
+  rasca();
   document.title = np ? 'Te toca | A fondo' : 'A fondo';
 }
 
@@ -1765,20 +1890,21 @@ function afterRound(id) { const r = ronda(id); if (r && r.estado === 'cerrada') 
 
 /* ---------- acciones ---------- */
 function goMode(m) {
+  if (m === 'memoria') return memStart();
   if (m === 'choose') { focus = {k: 'choose'}; return render(true); }
   if (m === 'cartas') { ui.cards = null; focus = {k: 'cards'}; return render(true); }
   const qs = buildRound(m); if (!qs.length) return toast('No quedan preguntas para este modo con vuestro nivel.');
   act('af_ronda', {p_tipo: m, p_qs: qs}, () => { const r = S.rondas.find(x => x.tipo === m && x.estado === 'abierta'); ui.rot = []; ui.di = 0; focus = r ? {k: 'round', id: r.id} : null; scrollTo(0, 0); });
 }
 const plan = (acc, id, d = {}) => act('af_plan', {p_accion: acc, p_id: id ? +id : null, p_d: d});
-const sent = () => { focus = {k: 'ask', id: S.preguntas.filter(p => !p.ronda && !p.dia).at(-1).id}; ui.q = null; ui.cards = null; const p = askById(focus.id); if (!forMe(p)) { focus = null; toast(`Enviado a ${other()}.`); } scrollTo(0, 0); };
+const sent = () => { focus = {k: 'ask', id: S.preguntas.filter(p => !p.ronda && !p.dia && !p.padre).at(-1).id}; ui.q = null; ui.cards = null; const p = askById(focus.id); if (!forMe(p)) { focus = null; toast(`Enviado a ${other()}.`); } scrollTo(0, 0); };
 const refilter = () => { if (!ui.q || !pool().some(q => q.k === ui.q.k)) pickQ(); render(); };
 const A = {
   tab: v => { lrStop(); view = v; focus = null; ui.open = null; render(true); refresh(); },
   home: () => { lrStop(); focus = null; render(true); refresh(); },
   retry: () => refresh(true), later: () => { later = true; render(true); }, gate: () => { later = false; render(true); },
   start: v => { start = v; render(true); }, keep: () => { re = null; clearHash(); render(true); },
-  go: () => { const n = pending()[0]; if (!n) { const m = nextMode(); return m && goMode(m); } focus = {k: n.k, id: n.id}; ui.ri = 0; ui.rot = []; ui.di = 0; render(true); },
+  go: () => { const n = pending()[0]; if (!n) { const m = nextMode(); return m && goMode(m); } focus = {k: n.k, id: n.id}; ui.ri = n.k === 'rr' ? Math.max(0, deRonda(n.id).filter(p => p.estado === 'cerrada').findIndex(p => seen[p.id] == null)) : 0; ui.rot = []; ui.di = 0; render(true); },
   goon: () => { focus = null; render(true); }, mode: v => goMode(v),
   rnext: () => { ui.ri++; render(true); }, rprev: () => { ui.ri--; render(true); },
   dnext: () => { ui.di++; render(true); }, dprev: () => { ui.di--; render(true); },
@@ -1795,13 +1921,22 @@ const A = {
     const p = askById(v), d = draft[v] || {}, m = p.q.m;
     const r = m === 'elige' ? {p: d.p} : m === 'escala' ? {s: d.s} : m === 'verdades' ? (p.autor === S.yo ? {n: d.n, t: [d.t0, d.t1, d.t2]} : {n: d.n}) : {v: d.v};
     if (Object.values(r).some(x => x == null) || (r.v != null && !r.v.trim()) || (r.t && r.t.some(x => !x || !x.trim()))) return toast(m === 'verdades' && r.t ? 'Escribe las tres frases y marca cuál es la mentira.' : 'Falta tu respuesta.');
-    act('af_responder', {p_id: p.id, p_r: r}, () => { delete draft[v]; saveDraft(); scrollTo(0, 0); if (p.ronda) { if (!deRonda(p.ronda).some(forMe)) afterRound(p.ronda); } else if (askById(v).estado !== 'cerrada') { focus = null; toast(`Respuesta guardada. Falta ${other()}.`); } });
+    act('af_responder', {p_id: p.id, p_r: r}, () => { delete draft[v]; saveDraft(); scrollTo(0, 0); if (p.ronda) { if (!deRonda(p.ronda).some(forMe)) afterRound(p.ronda); } else if (p.padre) { markSeen(askById(v)); focus = null; toast('Respuesta enviada.'); } else if (askById(v).estado !== 'cerrada') { focus = null; toast(`Respuesta guardada. Falta ${other()}.`); } });
   },
-  pass: v => { const p = askById(v); ask('¿Pasar esta pregunta?', p.ronda ? 'Se quita de la ronda para los dos. No hace falta dar explicaciones.' : p.dia ? 'Se cierra para los dos y mañana habrá otra. No hace falta dar explicaciones.' : `Se cierra para los dos y ${p.autor === S.yo ? 'eliges tú otra' : `${other()} elige otra`}. No hace falta dar explicaciones.`, 'Pasar', () => act('af_pasar', {p_id: p.id}, () => { if (p.ronda && !deRonda(p.ronda).some(forMe)) { const r = ronda(p.ronda); r.estado === 'pasada' ? focus = null : afterRound(p.ronda); } })); },
+  pass: v => { const p = askById(v); ask('¿Pasar esta pregunta?', p.ronda ? 'Se quita de la ronda para los dos. No hace falta dar explicaciones.' : p.padre ? 'Se cierra y el hilo se queda ahí. No hace falta dar explicaciones.' : p.dia ? 'Se cierra para los dos y mañana habrá otra. No hace falta dar explicaciones.' : `Se cierra para los dos y ${p.autor === S.yo ? 'eliges tú otra' : `${other()} elige otra`}. No hace falta dar explicaciones.`, 'Pasar', () => act('af_pasar', {p_id: p.id}, () => { if (p.ronda && !deRonda(p.ronda).some(forMe)) { const r = ronda(p.ronda); r.estado === 'pasada' ? focus = null : afterRound(p.ronda); } })); },
   open: v => { ui.open = {p: +v}; render(true); }, openr: v => { ui.open = {r: +v}; render(true); }, back: () => { ui.open = null; render(true); },
   hit: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'acierto', p_valor: v}),
   react: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'reaccion', p_valor: askById(b.dataset.id).mireac === v ? '' : v}),
-  usehilo: (v, b) => { const id = b.dataset.id; draft['n' + id] = askById(id).q.h; render(); $(`[data-note="${id}"]`).focus(); },
+  apuesta: v => { rev.bet = v || null; rev.go = true; render(); $('[data-a=destapa]')?.focus({preventScroll: true}); },
+  destapa: v => { const p = askById(v); if (!p) return; rev = {...rev, id: p.id, fx: 1}; markSeen(p); render(); if (navigator.vibrate) try { navigator.vibrate(25); } catch {} setTimeout(() => { if (rev) rev.fx = 0; }, 900); },
+  hilo: (v, b) => act('af_hilo', {p_id: +b.dataset.id, p_texto: v}, () => toast(`Repregunta enviada a ${other()}.`)),
+  hiloans: v => { view = 'play'; ui.open = null; focus = {k: 'ask', id: +v}; render(true); },
+  noolvida: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'memoria', p_valor: null}, () => toast(askById(b.dataset.id).xmia ? 'No volverá a salir en ¿Te acuerdas?' : 'Puede volver a salir en ¿Te acuerdas?')),
+  mempick: v => { if (mem.pick != null) return; mem.pick = +v; if (+v === mem.qs[mem.i].r) mem.ok++; render(); $('[data-a=memnext]')?.focus({preventScroll: true}); },
+  memnext: () => { if (mem.i < mem.qs.length - 1) { mem.i++; mem.pick = null; return render(true); } mem.fin = 1; act('af_memoria', {p_puntos: mem.ok, p_total: mem.qs.length}, () => scrollTo(0, 0)); },
+  pausa: () => act('af_pausa', {p_pausa: !S.pausa}),
+  push: () => pushOn(), pushoff: () => pushOff(), nopush: () => { store(KEY + '-nopush', 1); render(); },
+  pushtest: async () => { try { await rpc('af_avisos_probar', auth()); toast('Enviado. Llega en un minuto, más o menos.'); } catch (e) { toast(e.message); } },
   deeper: () => waTo(`¿Te apetece que en A fondo salgan preguntas más profundas? Cada uno elige su nivel en Perfil y se aplica el más bajo. Si prefieres dejarlo como está, seguimos igual: ${site()}`),
   nudge: () => waTo(`Te toca en A fondo: ${site()}`),
   wainv: () => waTo(`Te invito a una partida de preguntas para conocernos mejor. Nadie ve la respuesta del otro hasta que contestamos los dos, y siempre se puede pasar. Entra aquí: ${inviteLink()}`),
@@ -1824,7 +1959,7 @@ const A = {
   copyme: async () => { try { const t = (await rpc('af_enlace', auth())).token; linkDlg('Entrar desde otro dispositivo', `Escanea el código con la cámara del móvil. Entrarás como ${S.mi}.`, `${site()}#sala=${me.sala}&yo=${t}`, 'No lo compartas: permite leer la sala y contestar como tú.'); } catch (e) { toast(e.message); } },
   reinvite: async () => { try { const c = (await rpc('af_reinvitar', auth())).codigo; linkDlg(`Enlace para ${other()}`, 'No lo abras tú. Mándaselo: entrará en su sitio y creará su usuario.', `${site()}#sala=${me.sala}&re=${c}`, 'Sirve una vez y caduca en tres días.', 'Con este enlace vuelves a entrar en nuestra sala de A fondo, con tus respuestas. Después crea tu usuario: '); } catch (e) { toast(e.message); refresh(true); } },
   reenter: async () => { try { enter({...await rpc('af_reentrar', {p_sala: re.sala, p_codigo: re.code})}); } catch (e) { toast(e.message); } },
-  logout: () => ask('¿Cerrar sesión?', 'Para volver necesitarás tu usuario y tu contraseña.', 'Cerrar sesión', async () => { try { await rpc('af_salir', auth()); } catch (e) { if (e.net) return toast(e.message); } forget(); render(true); }),
+  logout: () => ask('¿Cerrar sesión?', 'Para volver necesitarás tu usuario y tu contraseña.', 'Cerrar sesión', async () => { try { if (sub) await pushOff(true); await rpc('af_salir', auth()); } catch (e) { if (e.net) return toast(e.message); } forget(); render(true); }),
   del: () => ask('¿Borrar la sala para los dos?', 'Se eliminan todas las respuestas, planes, premios y perfiles. No se puede deshacer.', 'Borrar sala', async () => { try { await rpc('af_borrar', auth()); forget(); render(true); toast('Sala borrada.'); } catch (e) { toast(e.message); } })
 };
 const saveDraft = () => store(KEY + '-borr', draft);
@@ -1844,6 +1979,7 @@ document.addEventListener('change', e => {
   const c = e.target.dataset.c, v = e.target.value;
   if (c === 'mode') { ui.mode = v; refilter(); }
   if (c === 'theme') { ui.themes = e.target.checked ? [...ui.themes, v] : ui.themes.filter(t => t !== v); refilter(); }
+  if (c === 'hora') act('af_avisos_hora', {p_hora: v ? +v : null}, () => toast('Guardado.'));
   if (c === 'route') { ui.route = v; ui.q = null; pickQ(); render(); }
 });
 document.addEventListener('submit', async e => {
@@ -1853,6 +1989,7 @@ document.addEventListener('submit', async e => {
   const send = async (fn, o, after) => { F.dataset.sent = 1; const ok = await act(fn, o, after); if (ok && inDlg) closeDlg(); if (!ok) delete F.dataset.sent; return ok; };
   const planD = () => { let en = g('enlace'); if (en && !/^https?:\/\//i.test(en)) en = 'https://' + en; return {titulo: g('titulo'), cat: f.get('cat'), fecha: g('fecha'), enlace: en, nota: g('nota')}; };
   if (k === 'note') { const id = F.dataset.id, t = (draft['n' + id] || '').trim(); if (t) send('af_comentar', {p_id: +id, p_tipo: 'nota', p_valor: t}, () => { delete draft['n' + id]; saveDraft(); const p = askById(id); p && markSeen(p); }); return; }
+  if (k === 'hilo') { if (g('hq')) send('af_hilo', {p_id: +F.dataset.id, p_texto: g('hq')}, () => toast(`Repregunta enviada a ${other()}.`)); return; }
   if (k === 'cfg') { if (await act('af_ajustes', pd)) toast('Guardado.'); return; }
   if (k === 'own') { if (g('q')) send('af_preguntar', {p_q: {k: 'p' + Date.now().toString(36), m: 'abierta', l: +f.get('l'), t: 'nosotros', q: g('q')}, p_diaria: false}, sent); return; }
   if (k === 'plan') { send('af_plan', {p_accion: 'crear', p_id: null, p_d: planD()}); return; }
@@ -1877,7 +2014,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 addEventListener('hashchange', () => { if (location.hash.length > 1) location.reload(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (S && view === 'perfil') render(); });
 setInterval(() => { if (!document.hidden) refresh(); }, 5000);
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').then(r => pushOk && r.pushManager.getSubscription()).then(x => { if (x) { sub = x; syncPush(); if (S && !lr) render(); } }).catch(() => {});
 window.__AF = {n: BASE.length, m: BASE.reduce((a, q) => (a[q.m] = (a[q.m] || 0) + 1, a), {}), bad: BASE.filter(q => !q.q || !(q.l >= 1 && q.l <= 5) || !THEMES[q.t] || (q.m === 'elige' && !q.b))};
 render(); refresh(true);
 })();
