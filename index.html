@@ -245,9 +245,6 @@ input[type=date]{min-height:50px}
 .misiones button:hover{text-decoration:underline;text-underline-offset:4px}
 fieldset .ops .b{text-align:left}
 
-.rasca{position:relative;border-radius:8px;overflow:hidden;min-height:150px;max-height:260px;border:2px solid var(--noche);padding:16px;user-select:none;-webkit-user-select:none}
-.rasca canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.rtxt{margin-top:8px}
 .hilos{margin-top:32px;max-width:680px;border-top:2px solid var(--linea);padding-top:20px;display:grid;gap:14px}
 .hilos form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.hilos form .b{min-height:50px}
 .hilos .ops .b{text-align:left}.hebra{border-left:3px solid var(--boya);padding-left:14px;display:grid;gap:6px;justify-items:start}
@@ -255,7 +252,6 @@ fieldset .ops .b{text-align:left}
 .mem{max-width:760px}.mem blockquote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--boya);font-size:1.2rem}
 .frases .bien,.frases .bien:disabled{background:var(--boya);color:var(--noche);border-color:var(--noche);opacity:1}.frases .mal,.frases .mal:disabled{text-decoration:line-through;opacity:.75}
 .dias{display:flex;gap:8px;margin:4px 0 10px}.dias i{width:26px;height:26px;border-radius:50%;border:2px solid var(--linea);background:var(--velo)}.dias .si{background:var(--boya);border-color:var(--noche)}
-@media(prefers-reduced-motion:no-preference){.abre>div:last-child{animation:emerge .7s cubic-bezier(.2,.8,.2,1)}@keyframes emerge{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
 @media(max-width:480px){.hilos form{grid-template-columns:minmax(0,1fr)}.hilos form .b{justify-self:start}}
 </style></head><body data-l="2"><div class="wrap" id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
 <script src="config.js"></script><script>/* qrcode-generator, (c) Kazuhiko Arase, licencia MIT */
@@ -1322,7 +1318,7 @@ const configured = /^https?:\/\//.test(url) && key && !key.startsWith('PEGA_');
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 let me = load(KEY), inv = null, re = null, S = null, net = '', busy = false, polling = false;
-let view = 'play', focus = null, start = 'login', later = false, lr = null, mem = null, rev = null, sub = null, installEvt = null;
+let view = 'play', focus = null, start = 'login', later = false, lr = null, mem = null, sub = null, installEvt = null;
 let ui = {level: 1, mode: '', themes: [], route: '', q: null, cards: null, flip: null, rot: [], ri: 0, di: 0, open: null, mshift: 0, log: '', done: false};
 let seen = load(KEY + '-visto'), invite = load(KEY + '-inv'), draft = load(KEY + '-borr') || {};
 
@@ -1355,11 +1351,11 @@ function setState(d) {
   if (!seen) { seen = {}; for (const p of S.preguntas) if (p.estado === 'cerrada') seen[p.id] = news(p); for (const r of S.rondas) if (r.estado === 'cerrada') seen['r' + r.id] = 1; store(KEY + '-visto', seen); }
 }
 function enter(d) {
-  me = {sala: d.sala, token: d.token}; inv = re = null; mem = rev = null; focus = null; view = 'play'; later = false;
+  me = {sala: d.sala, token: d.token}; inv = re = null; mem = null; focus = null; view = 'play'; later = false;
   if (!store(KEY, me)) toast('Este navegador no guarda datos: tendrás que entrar cada vez.');
   clearHash(); setState(d.estado); render(true); refresh(); syncPush();
 }
-function forget() { me = S = null; seen = null; invite = null; draft = {}; lr = mem = rev = null; focus = null; view = 'play'; start = 'login'; ['', '-visto', '-inv', '-borr', '-push'].forEach(k => store(KEY + k, null)); }
+function forget() { me = S = null; seen = null; invite = null; draft = {}; lr = mem = null; focus = null; view = 'play'; start = 'login'; ['', '-visto', '-inv', '-borr', '-push'].forEach(k => store(KEY + k, null)); }
 const lock = b => document.querySelectorAll('main .b, #dlg .b').forEach(x => { if (b) { x.dataset.was = x.disabled ? 1 : ''; x.disabled = true; } else if ('was' in x.dataset) { x.disabled = x.dataset.was === '1'; delete x.dataset.was; } });
 async function act(fn, o, after) {
   if (busy) return false; busy = true; lock(true);
@@ -1554,31 +1550,6 @@ function hiloBox(p) {
   ${can ? `<p>Pregúntale algo más sobre su respuesta. Tienes una repregunta.</p><div class="ops">${[...(p.q.h ? [p.q.h] : []), ...HILO].map(t => `<button class="b" data-a="hilo" data-id="${p.id}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <form data-form="hilo" data-id="${p.id}"><label class="campo">O escribe la tuya<input name="hq" maxlength="300" required autocomplete="off"></label><button class="b">Preguntar</button></form>` : ''}</section>`;
 }
-/* Descubrir: primero una apuesta, después rascar */
-const APU = {elige: [['si', 'Sí'], ['no', 'No']], otro: [['mucho', 'Mucho'], ['algo', 'Algo'], ['nada', 'Nada']]};
-const porVer = p => seen[p.id] == null && !p.padre && !!p.mia && !!p.suya, conApuesta = p => ['elige', 'escala', 'abierta', 'frase'].includes(p.q.m);
-const parecido = p => p.q.m === 'elige' ? (same(p) ? 'si' : 'no') : p.q.m === 'escala' ? (d => d <= 1 ? 'mucho' : d <= 3 ? 'algo' : 'nada')(Math.abs(p.mia.s - p.suya.s)) : null;
-function descubre(p) {
-  if (rev?.id !== p.id) rev = {id: p.id, bet: null, go: !conApuesta(p)};
-  const n = p.suya.v ? p.suya.v.trim().split(/\s+/).length : 0, L = APU[p.q.m] || APU.otro;
-  const mia = `<div><h2>${esc(S.mi)}</h2><p class="dicho">${esc(val(p, p.mia))}</p></div>`;
-  if (!rev.go) return `<div class="dos res">${mia}<div><h2>${esc(other())}</h2><p>${n ? `Ha escrito ${pl(n, 'palabra', 'palabras')}.` : 'Ya ha contestado.'}</p></div></div><fieldset class="sep"><legend>${p.q.m === 'elige' ? '¿Habréis elegido lo mismo?' : '¿Os vais a parecer?'}</legend><div class="ops">${L.map(([v, t]) => `<button class="b" data-a="apuesta" data-v="${v}">${t}</button>`).join('')}<button class="t" data-a="apuesta" data-v="">Sin apostar</button></div></fieldset>`;
-  return `<div class="dos res">${mia}<div><h2>${esc(other())}</h2><div class="rasca"><p class="dicho" aria-hidden="true">${esc(val(p, p.suya))}</p><canvas aria-hidden="true"></canvas></div><p class="rtxt">Rasca con el dedo o el ratón.</p></div></div><div class="acciones"><button class="b p" data-a="destapa" data-v="${p.id}">Descubrir sin rascar</button></div>`;
-}
-function rasca() {
-  const c = $('.rasca canvas'); if (!c) return;
-  const w = c.clientWidth, h = c.clientHeight, x = c.getContext('2d'), N = 14, M = 6, hit = new Set(); let on = false, last = null;
-  const k = Math.min(devicePixelRatio || 1, 2); c.width = w * k; c.height = h * k; x.scale(k, k);
-  const cs = getComputedStyle(document.body); x.fillStyle = cs.getPropertyValue('--boya').trim() || '#FFD23F'; x.fillRect(0, 0, w, h);
-  x.strokeStyle = 'rgba(10,26,48,.22)'; x.lineWidth = 2; for (let y = 10; y < h + 10; y += 16) { x.beginPath(); for (let i = 0; i <= w; i += 8) x.lineTo(i, y + Math.sin(i / 14 + y) * 4); x.stroke(); }
-  x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineCap = 'round'; x.lineWidth = 46;
-  const at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  const go = e => { if (!on) return; const [a, b] = at(e), [p, q] = last || [a, b]; x.beginPath(); x.moveTo(p, q); x.lineTo(a + .1, b); x.stroke();
-    for (let t = 0; t <= 1; t += .1) { const X = p + (a - p) * t, Y = q + (b - q) * t; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) if (Math.hypot((i + .5) * w / N - X, (j + .5) * h / M - Y) < 27) hit.add(i * M + j); }
-    last = [a, b]; if (hit.size > N * M * .5) { on = false; A.destapa(rev.id); } };
-  c.onpointerdown = e => { on = true; last = null; c.setPointerCapture(e.pointerId); go(e); }; c.onpointermove = go; c.onpointerup = c.onpointercancel = () => { on = false; last = null; };
-}
-const lineaApuesta = p => { if (rev?.id !== p.id || !rev.bet) return ''; const t = (APU[p.q.m] || APU.otro).find(x => x[0] === rev.bet)[1].toLowerCase(), r = parecido(p); return r ? (r === rev.bet ? ' Has acertado la apuesta.' : ` Habías apostado que ${p.q.m === 'elige' ? t : `os pareceríais ${t === 'nada' ? 'poco o nada' : t}`}.`) : `Habías apostado que os pareceríais ${t === 'nada' ? 'poco o nada' : t}. ¿Ha sido así?`; };
 const REAC = ['Me ha sorprendido', 'Me ha gustado', 'Yo también', 'Quiero saber más'];
 function result(p) {
   const q = p.q, mine = p.autor === S.yo, bet = q.m === 'adivina';
@@ -1586,10 +1557,9 @@ function result(p) {
   let line = '';
   if (q.m === 'elige') line = same(p) ? 'Coincidís.' : 'No coincidís. Preguntaos por qué.';
   if (q.m === 'escala') { const d = Math.abs(p.mia.s - p.suya.s); line = d ? `Os ${d === 1 ? 'separa' : 'separan'} ${pl(d, 'punto', 'puntos')}.` : 'La misma nota.'; }
-  line += lineaApuesta(p);
   if (q.m === 'verdades') line = p.mia.n === p.suya.n ? 'Mentira descubierta.' : 'La mentira ha colado.';
   if (bet) line = p.acierto == null ? (mine ? `Falta que ${esc(other())} diga si has acertado.` : '') : ['No hubo acierto.', 'Casi.', 'Acierto.'][p.acierto];
-  return `<div class="dos res ${rev?.id === p.id && rev.fx ? 'abre' : ''}">${blk(S.mi, p.mia, true)}${blk(other(), p.suya, false)}</div>${line ? `<p class="linea">${line}</p>` : ''}
+  return `<div class="dos res">${blk(S.mi, p.mia, true)}${blk(other(), p.suya, false)}</div>${line ? `<p class="linea">${line}</p>` : ''}
   ${bet && !mine && p.acierto == null ? `<fieldset class="sep"><legend>¿Ha acertado ${esc(other())}?</legend><div class="ops">${[['2','Sí'],['1','Casi'],['0','No']].map(([v, n]) => `<button class="b" data-a="hit" data-id="${p.id}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>` : ''}
   <fieldset class="sep"><legend>Tu reacción</legend><div class="ops">${REAC.map(r => `<button class="b" data-a="react" data-id="${p.id}" data-v="${r}" aria-pressed="${p.mireac === r}">${r}</button>`).join('')}</div></fieldset>
   ${p.sureac ? `<p class="linea">${esc(other())}: ${esc(p.sureac)}.</p>` : ''}
@@ -1691,13 +1661,11 @@ function vFocus() {
     const qs = deRonda(r.id).filter(p => p.estado === 'cerrada');
     if (r.tipo !== 'mixta') { mark('r' + r.id, 1); qs.forEach(markSeen); const [l, h] = roundResult(r); return [l, `${home}${h}<div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`]; }
     ui.ri = Math.min(ui.ri, qs.length - 1); const p = qs[ui.ri], last = ui.ri === qs.length - 1;
-    if (porVer(p)) return frame(p.q.l, `<p class="tema"><strong>Ronda mixta, ${ui.ri + 1} de ${qs.length}.</strong> ${th(p.q)}${last && qs.length > 1 ? '. La última, la más honda' : ''}</p>${title(p.q)}${descubre(p)}`);
     markSeen(p); if (last) mark('r' + r.id, 1);
     return frame(p.q.l, `<p class="tema"><strong>Ronda mixta, ${ui.ri + 1} de ${qs.length}.</strong> ${th(p.q)}</p>${title(p.q)}${result(p)}<div class="acciones"><button class="b p" data-a="${last ? 'goon' : 'rnext'}">${last ? 'Seguir' : 'Descubrir la siguiente'}</button>${ui.ri ? '<button class="b" data-a="rprev">Anterior</button>' : ''}</div>`);
   }
   const p = askById(focus.id); if (!p) return null;
   const pa = padreDe(p), ctx = pa ? `<div class="deque"><p>${esc(pa.q.q)}</p><p class="dicho"><strong>${esc(p.autor === S.yo ? other() : S.mi)}:</strong> ${esc(val(pa, p.autor === S.yo ? pa.suya : pa.mia))}</p></div>` : '';
-  if (p.estado === 'cerrada' && porVer(p)) return frame(p.q.l, `<p class="tema"><strong>Habéis contestado los dos.</strong> ${th(p.q)}</p>${title(p.q)}${descubre(p)}`);
   if (p.estado === 'cerrada') { markSeen(p); return frame(p.q.l, `<p class="tema"><strong>${pa ? 'Tirando del hilo' : 'Respuestas descubiertas'}.</strong> ${th(p.q)}</p>${ctx}${title(p.q)}${result(p)}<div class="acciones"><button class="b p" data-a="goon">Seguir</button></div>`); }
   if (!forMe(p)) return null;
   return frame(p.q.l, `<p class="tema"><strong>${pa ? `${esc(other())} tira del hilo` : p.dia ? 'Pregunta del día' : p.autor === S.yo ? 'La has elegido tú' : `La ha elegido ${esc(other())}`}.</strong> ${th(p.q)}. ${pa ? '' : md(p.q)}</p>${ctx}${title(p.q)}${answerForm(p)}`);
@@ -1870,7 +1838,6 @@ function render(top) {
     if (temas && $('.temas')) $('.temas').open = true; if (prop && $('.propia')) $('.propia').open = true;
     if (sel) { try { const e = $('main ' + sel); if (e) { e.focus({preventScroll: true}); if (pos && pos[0] != null) e.setSelectionRange(...pos); } } catch {} }
   } else scrollTo(0, 0);
-  rasca();
   document.title = np ? 'Te toca | A fondo' : 'A fondo';
 }
 
@@ -1927,8 +1894,6 @@ const A = {
   open: v => { ui.open = {p: +v}; render(true); }, openr: v => { ui.open = {r: +v}; render(true); }, back: () => { ui.open = null; render(true); },
   hit: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'acierto', p_valor: v}),
   react: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'reaccion', p_valor: askById(b.dataset.id).mireac === v ? '' : v}),
-  apuesta: v => { rev.bet = v || null; rev.go = true; render(); $('[data-a=destapa]')?.focus({preventScroll: true}); },
-  destapa: v => { const p = askById(v); if (!p) return; rev = {...rev, id: p.id, fx: 1}; markSeen(p); render(); if (navigator.vibrate) try { navigator.vibrate(25); } catch {} setTimeout(() => { if (rev) rev.fx = 0; }, 900); },
   hilo: (v, b) => act('af_hilo', {p_id: +b.dataset.id, p_texto: v}, () => toast(`Repregunta enviada a ${other()}.`)),
   hiloans: v => { view = 'play'; ui.open = null; focus = {k: 'ask', id: +v}; render(true); },
   noolvida: (v, b) => act('af_comentar', {p_id: +b.dataset.id, p_tipo: 'memoria', p_valor: null}, () => toast(askById(b.dataset.id).xmia ? 'No volverá a salir en ¿Te acuerdas?' : 'Puede volver a salir en ¿Te acuerdas?')),
